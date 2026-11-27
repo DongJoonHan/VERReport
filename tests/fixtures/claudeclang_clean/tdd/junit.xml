@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" failures="0" disabled="0" errors="0" time="0." timestamp="2026-11-27T05:06:48.923" name="AllTests">
+  <testsuite name="EclCoreTddTest" tests="6" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-27T05:06:48.923">
+    <testcase name="ValidSnapshotIsAllValid" file="/workspace/test/tdd/ecl_core_tdd_test.cpp" line="39" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:48.923" classname="EclCoreTddTest" />
+    <testcase name="SpeedAboveMaximumIsInvalid" file="/workspace/test/tdd/ecl_core_tdd_test.cpp" line="64" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:48.923" classname="EclCoreTddTest" />
+    <testcase name="OldSnapshotIsStale" file="/workspace/test/tdd/ecl_core_tdd_test.cpp" line="90" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:48.923" classname="EclCoreTddTest" />
+    <testcase name="SensorFaultYieldsFaultState" file="/workspace/test/tdd/ecl_core_tdd_test.cpp" line="115" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:48.923" classname="EclCoreTddTest" />
+    <testcase name="ControllerStartsReleased" file="/workspace/test/tdd/ecl_core_tdd_test.cpp" line="143" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:48.923" classname="EclCoreTddTest" />
+    <testcase name="ControllerStepPublishesOutputsAndState" file="/workspace/test/tdd/ecl_core_tdd_test.cpp" line="167" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:48.923" classname="EclCoreTddTest" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.13.0"/>
+    <errors>
+        <error id="nullPointer" severity="error" msg="Null pointer dereference: p" verbose="Null pointer dereference: p" cwe="476" file0="/workspace/src/ctrl/controller.c">
+            <location file="/workspace/src/ctrl/controller.c" line="14" column="5" info="Null pointer dereference"/>
+            <location file="/workspace/src/ctrl/controller.c" line="11" column="9" info="Assignment &apos;p=NULL&apos;, assigned value is 0"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;tmp&apos; can be reduced." verbose="The scope of the variable &apos;tmp&apos; can be reduced. Warning: Be careful when fixing this message." cwe="398" file0="/workspace/src/clamp/clamp.c">
+            <location file="/workspace/src/clamp/clamp.c" line="4" column="9"/>
+            <symbol>tmp</symbol>
+        </error>
+        <error id="passedByValue" severity="performance" msg="Function parameter &apos;cfg&apos; should be passed by const reference." verbose="Function parameter &apos;cfg&apos; should be passed by const reference." cwe="398" file0="/workspace/test/unit/controller_test.cpp">
+            <location file="/workspace/test/unit/controller_test.cpp" line="8" column="30"/>
+        </error>
+        <error id="toomanyconfigs" severity="information" msg="Too many #ifdef configurations" verbose="Too many #ifdef configurations"/>
+    </errors>
+</results>

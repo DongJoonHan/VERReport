@@ -1,0 +1,60 @@
+{# 판정 배지: 색만으로 구분하지 않도록 아이콘(CSS ::before)과 글자를 함께 쓴다. #}
+{% macro verdict(v, lg=false) -%}
+<span class="badge {{ v.value if v else 'none' }}{{ ' lg' if lg }}">{{ v|verdict_label }}</span>
+{%- endmacro %}
+
+{% macro status(s) -%}
+<span class="badge {{ s.value }}">{{ s|status_label }}</span>
+{%- endmacro %}
+
+{% macro sev(s) -%}
+<span class="sev {{ s }}">{{ s }}</span>
+{%- endmacro %}
+
+{% macro tile(label, value, unit="", cls="") -%}
+<div class="tile {{ cls }}"><div class="k">{{ label }}</div><div class="v">{{ value }}{% if unit %}<small>{{ unit }}</small>{% endif %}</div></div>
+{%- endmacro %}
+
+{# 커버리지 셀: 퍼센트 + 막대 + covered/count. 측정 대상이 없으면 "–". #}
+{% macro meter(m) -%}
+{% if m.percent is none -%}
+<td class="num" data-v=""><span class="muted" title="측정 대상 없음">–</span></td>
+{%- else -%}
+<td class="num" data-v="{{ m|pct_value }}"><div class="meter"><span>{{ m|pct }}</span><span class="bar"><i class="{{ 'full' if m.covered == m.count }}" style="width: {{ m|pct_value }}%"></i></span></div><div class="ratio">{{ m.covered }}/{{ m.count }}</div></td>
+{%- endif %}
+{%- endmacro %}
+
+{# 계층 표의 이름 칸. caller()가 이름 내용. #}
+{% macro name_cell(has_children) -%}
+<td class="name">{% if has_children %}<button class="tog" type="button" aria-expanded="true" aria-label="펼치기/접기">▶</button>{% else %}<span class="tog-spacer"></span>{% endif %}{{ caller() }}</td>
+{%- endmacro %}
+
+{# 계층 표 위 조작 줄. filters: [(data 키, 이름, [(값, 표시) 또는 값])] #}
+{% macro controls(table_id, filters=[]) -%}
+<div class="controls">
+  <input type="search" placeholder="이름·경로 검색" aria-label="검색" data-tree="{{ table_id }}">
+  {% for key, label, options in filters %}
+  <select data-tree="{{ table_id }}" data-key="{{ key }}" aria-label="{{ label }}">
+    <option value="">{{ label }}: 전체</option>
+    {% for opt in options %}{% if opt is string %}<option value="{{ opt }}">{{ opt }}</option>{% else %}<option value="{{ opt[0] }}">{{ opt[1] }}</option>{% endif %}{% endfor %}
+  </select>
+  {% endfor %}
+  <span class="spacer"></span>
+  <span class="muted small" data-count-for="{{ table_id }}"></span>
+  <button type="button" class="btn ghost" data-tree="{{ table_id }}" data-action="expand">모두 펼치기</button>
+  <button type="button" class="btn ghost" data-tree="{{ table_id }}" data-action="collapse">모두 접기</button>
+</div>
+{%- endmacro %}
+
+{% macro none_row(table_id) -%}
+<p class="empty" data-none-for="{{ table_id }}" hidden>조건에 맞는 항목이 없습니다.</p>
+{%- endmacro %}
+
+{% macro chart(key, spec, short=false) -%}
+<div class="chart-box{{ ' short' if short }}"><canvas data-chart="chart-{{ key }}" role="img" aria-label="{{ key }} 차트 (같은 값이 아래 표에 있습니다)"></canvas></div>
+<script type="application/json" id="chart-{{ key }}">{{ spec|tojson }}</script>
+{%- endmacro %}
+
+{% macro no_data(what) -%}
+<div class="empty">{{ what }} 결과가 없습니다. 리포트 디렉터리에 해당 파일이 있는지 확인하세요.</div>
+{%- endmacro %}

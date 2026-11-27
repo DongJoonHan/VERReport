@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block content %}
+{% set cols = ["lines", "functions", "branches", "mcdc", "regions"] %}
+<div class="page-head"><h1>LLVM 커버리지 상세 결과</h1>{{ ui.verdict(tool_verdict(Tool.COVERAGE), lg=true) }}</div>
+{% if not report.coverage %}{{ ui.no_data("커버리지") }}{% else %}
+<div class="tabs" role="tablist">
+  {% for v in report.coverage %}
+  <button type="button" role="tab" data-tab="suite-{{ v.suite }}">{{ v.suite|suite_label }}</button>
+  {% endfor %}
+</div>
+{% for v in report.coverage %}
+{% set tid = "cov-" ~ v.suite %}
+<div id="suite-{{ v.suite }}" role="tabpanel" class="stack">
+  <section class="card">
+    <div class="tiles">
+      {% for m in cols %}
+      {{ ui.tile(m|metric_label ~ " 커버리지", v.totals[m]|pct, "") }}
+      {% endfor %}
+    </div>
+    {% set checks = gate.for_tool(Tool.COVERAGE)|selectattr("scope", "equalto", v.suite)|list %}
+    {% if checks %}
+    <p class="small" style="margin:12px 0 0">게이트:
+      {% for c in checks %}{{ c.label }} {{ ui.verdict(c.verdict) }} <span class="muted">{{ c.detail }}</span>{% if not loop.last %} · {% endif %}{% endfor %}
+    </p>
+    {% else %}
+    <p class="muted small" style="margin:12px 0 0">이 단계에는 게이트 기준이 없습니다 (측정·보고만).</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>모듈 → 파일 → 함수</h2></div>
+    {{ ui.controls(tid, [("issue", "보기", [("issue", "미달·미실행 항목만")])]) }}
+    <div class="table-wrap">
+      <table class="tree" id="{{ tid }}" data-expand="1">
+        <thead><tr>
+          <th data-sort="asc">이름</th>
+          {% for m in cols %}<th class="num" data-sort>{{ m|metric_label }}</th>{% endfor %}
+          <th>미실행 라인</th>
+        </tr></thead>
+        <tbody>
+          {% for mod in v.modules %}
+          {% set mid = tid ~ "-m" ~ loop.index %}
+          <tr class="lvl-0" data-id="{{ mid }}" data-level="0" data-search="{{ mod.name }}">
+            {% call ui.name_cell(mod.children|length > 0) %}{{ mod.name }}{% endcall %}
+            {% for m in cols %}{{ ui.meter(mod.values[m]) }}{% endfor %}
+            <td></td>
+          </tr>
+          {% for f in mod.children %}
+          {% set fid = mid ~ "-f" ~ loop.index %}
+          <tr class="lvl-1" data-id="{{ fid }}" data-parent="{{ mid }}" data-level="1" data-issue="{{ f.values|coverage_issue }}" data-search="{{ f.name }}">
+            {% call ui.name_cell(f.children|length > 0) %}<span class="mono">{{ f.name }}</span>{% endcall %}
+            {% for m in cols %}{{ ui.meter(f.values[m]) }}{% endfor %}
+            <td class="mono small wrap">{{ f.values.uncovered_lines|line_ranges }}</td>
+          </tr>
+          {% for fn in f.children %}
+          <tr class="lvl-2" data-id="{{ fid }}-n{{ loop.index }}" data-parent="{{ fid }}" data-level="2" data-issue="{{ '' if fn.values.covered else 'issue' }}" data-search="{{ fn.name }}">
+            {% call ui.name_cell(false) %}<span class="mono">{{ fn.name }}</span>{% if fn.values.line %} <span class="muted small">:{{ fn.values.line }}</span>{% endif %}{% endcall %}
+            <td class="num"></td>
+            <td class="num" data-v="{{ fn.values.hits }}">{% if fn.values.covered %}<span class="badge passed">실행 {{ fn.values.hits }}회</span>{% else %}<span class="badge failed">미실행</span>{% endif %}</td>
+            <td class="num"></td><td class="num"></td><td class="num"></td><td></td>
+          </tr>
+          {% endfor %}
+          {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ ui.none_row(tid) }}
+    <p class="muted small">함수 행의 실행 횟수와 미실행 라인은 lcov.info 기준입니다. 분기·MC/DC 세부 위치는 llvm-cov HTML 리포트에서 확인하세요.</p>
+  </section>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,1443 @@
+/workspace/include/ecl/ecl_types.h:
+    1|       |/**
+    2|       | * @file    ecl_types.h
+    3|       | * @brief   전자식 차일드락 제어 SW 컴포넌트가 공유하는 데이터 형식 (ARCH-I-009, DD-M-009).
+    4|       | * @satisfies REQ-C-001, REQ-C-005
+    5|       | *
+    6|       | * @ai_model        claude-sonnet-5-5
+    7|       | * @ai_date         2026-11-27
+    8|       | * @requested_by    DongJoonHan
+    9|       | * @human_reviewed  no
+   10|       | * @reviewed_by     -
+   11|       | * @reviewed_date   -
+   12|       | */
+   13|       |#ifndef ECL_ECL_TYPES_H
+   14|       |#define ECL_ECL_TYPES_H
+   15|       |
+   16|       |#include <stddef.h>
+   17|       |
+   18|       |#ifdef __cplusplus
+   19|       |extern "C" {
+   20|       |#endif
+   21|       |
+   22|       |/**
+   23|       | * @brief   반환값을 호출자가 무시하면 컴파일 오류(-Werror)가 되게 하는 속성.
+   24|       | *
+   25|       | * @ai_model        claude-sonnet-5-5
+   26|       | * @ai_date         2026-11-27
+   27|       | * @requested_by    DongJoonHan
+   28|       | * @human_reviewed  no
+   29|       | * @reviewed_by     -
+   30|       | * @reviewed_date   -
+   31|       | */
+   32|       |#define ECL_NODISCARD __attribute__((warn_unused_result))
+   33|       |
+   34|       |/**
+   35|       | * @brief   평가 주기 한 번에서 신선하다고 보는 최대 나이 [s] (OEM-SR-003, 200 ms).
+   36|       | *
+   37|       | * @ai_model        claude-sonnet-5-5
+   38|       | * @ai_date         2026-11-27
+   39|       | * @requested_by    DongJoonHan
+   40|       | * @human_reviewed  no
+   41|       | * @reviewed_by     -
+   42|       | * @reviewed_date   -
+   43|       | */
+   44|      5|#define ECL_STALE_LIMIT_S 0.2
+   45|       |
+   46|       |/**
+   47|       | * @brief   vehicle_speed_kph 의 하한 [km/h] (OEM-IF-001).
+   48|       | *
+   49|       | * @ai_model        claude-sonnet-5-5
+   50|       | * @ai_date         2026-11-27
+   51|       | * @requested_by    DongJoonHan
+   52|       | * @human_reviewed  no
+   53|       | * @reviewed_by     -
+   54|       | * @reviewed_date   -
+   55|       | */
+   56|      5|#define ECL_SPEED_MIN_KPH 0.0
+   57|       |
+   58|       |/**
+   59|       | * @brief   vehicle_speed_kph 의 상한 [km/h] (OEM-IF-001).
+   60|       | *
+   61|       | * @ai_model        claude-sonnet-5-5
+   62|       | * @ai_date         2026-11-27
+   63|       | * @requested_by    DongJoonHan
+   64|       | * @human_reviewed  no
+   65|       | * @reviewed_by     -
+   66|       | * @reviewed_date   -
+   67|       | */
+   68|      5|#define ECL_SPEED_MAX_KPH 300.0
+   69|       |
+   70|       |/**
+   71|       | * @brief   함수 실행 결과 상태.
+   72|       | *
+   73|       | * @ai_model        claude-sonnet-5-5
+   74|       | * @ai_date         2026-11-27
+   75|       | * @requested_by    DongJoonHan
+   76|       | * @human_reviewed  no
+   77|       | * @reviewed_by     -
+   78|       | * @reviewed_date   -
+   79|       | */
+   80|       |typedef enum
+   81|       |{
+   82|       |    ECL_OK = 0,        /**< 정상 실행 */
+   83|       |    ECL_ERR_NULL_ARG,  /**< 널 포인터 인자 */
+   84|       |    ECL_ERR_RANGE      /**< 인자 범위 오류 */
+   85|       |} ecl_status_t;
+   86|       |
+   87|       |/**
+   88|       | * @brief   원시 수치 입력 (누락 여부와 값).
+   89|       | *
+   90|       | * @ai_model        claude-sonnet-5-5
+   91|       | * @ai_date         2026-11-27
+   92|       | * @requested_by    DongJoonHan
+   93|       | * @human_reviewed  no
+   94|       | * @reviewed_by     -
+   95|       | * @reviewed_date   -
+   96|       | */
+   97|       |typedef struct
+   98|       |{
+   99|       |    int present;   /**< 0 이면 입력이 누락됨 */
+  100|       |    double value;  /**< 수치 값 (present 가 0 이면 의미 없음) */
+  101|       |} ecl_raw_num_t;
+  102|       |
+  103|       |/**
+  104|       | * @brief   원시 정수 코드 입력 (열거형·불리언의 코드).
+  105|       | *
+  106|       | * @ai_model        claude-sonnet-5-5
+  107|       | * @ai_date         2026-11-27
+  108|       | * @requested_by    DongJoonHan
+  109|       | * @human_reviewed  no
+  110|       | * @reviewed_by     -
+  111|       | * @reviewed_date   -
+  112|       | */
+  113|       |typedef struct
+  114|       |{
+  115|       |    int present;  /**< 0 이면 입력이 누락됨 */
+  116|       |    int value;    /**< 정수 코드 (불리언은 0 또는 1 이 유효) */
+  117|       |} ecl_raw_int_t;
+  118|       |
+  119|       |/**
+  120|       | * @brief   기어 코드 (OEM-IF-001).
+  121|       | *
+  122|       | * @ai_model        claude-sonnet-5-5
+  123|       | * @ai_date         2026-11-27
+  124|       | * @requested_by    DongJoonHan
+  125|       | * @human_reviewed  no
+  126|       | * @reviewed_by     -
+  127|       | * @reviewed_date   -
+  128|       | */
+  129|       |typedef enum
+  130|       |{
+  131|       |    ECL_GEAR_P = 0,  /**< 주차 */
+  132|       |    ECL_GEAR_N,      /**< 중립 */
+  133|       |    ECL_GEAR_D,      /**< 주행 */
+  134|       |    ECL_GEAR_R       /**< 후진 */
+  135|       |} ecl_gear_t;
+  136|       |
+  137|       |/**
+  138|       | * @brief   충돌 상태 코드 (OEM-IF-002).
+  139|       | *
+  140|       | * @ai_model        claude-sonnet-5-5
+  141|       | * @ai_date         2026-11-27
+  142|       | * @requested_by    DongJoonHan
+  143|       | * @human_reviewed  no
+  144|       | * @reviewed_by     -
+  145|       | * @reviewed_date   -
+  146|       | */
+  147|       |typedef enum
+  148|       |{
+  149|       |    ECL_CRASH_NONE = 0,  /**< 충돌 없음 */
+  150|       |    ECL_CRASH_PENDING,   /**< 충돌 판정 중 */
+  151|       |    ECL_CRASH_CONFIRMED  /**< 충돌 확정 */
+  152|       |} ecl_crash_t;
+  153|       |
+  154|       |/**
+  155|       | * @brief   운전자 명령의 대상 (OEM-IF-004).
+  156|       | *
+  157|       | * @ai_model        claude-sonnet-5-5
+  158|       | * @ai_date         2026-11-27
+  159|       | * @requested_by    DongJoonHan
+  160|       | * @human_reviewed  no
+  161|       | * @reviewed_by     -
+  162|       | * @reviewed_date   -
+  163|       | */
+  164|       |typedef enum
+  165|       |{
+  166|       |    ECL_SIDE_LEFT = 0,  /**< 좌 */
+  167|       |    ECL_SIDE_RIGHT,     /**< 우 */
+  168|       |    ECL_SIDE_ALL        /**< 좌우 모두 */
+  169|       |} ecl_side_t;
+  170|       |
+  171|       |/**
+  172|       | * @brief   운전자 명령의 동작 (OEM-IF-004).
+  173|       | *
+  174|       | * @ai_model        claude-sonnet-5-5
+  175|       | * @ai_date         2026-11-27
+  176|       | * @requested_by    DongJoonHan
+  177|       | * @human_reviewed  no
+  178|       | * @reviewed_by     -
+  179|       | * @reviewed_date   -
+  180|       | */
+  181|       |typedef enum
+  182|       |{
+  183|       |    ECL_ACTION_LOCK = 0,  /**< 잠금 */
+  184|       |    ECL_ACTION_UNLOCK     /**< 해제 */
+  185|       |} ecl_action_t;
+  186|       |
+  187|       |/**
+  188|       | * @brief   운전자 명령의 입력 경로 (OEM-IF-004).
+  189|       | *
+  190|       | * @ai_model        claude-sonnet-5-5
+  191|       | * @ai_date         2026-11-27
+  192|       | * @requested_by    DongJoonHan
+  193|       | * @human_reviewed  no
+  194|       | * @reviewed_by     -
+  195|       | * @reviewed_date   -
+  196|       | */
+  197|       |typedef enum
+  198|       |{
+  199|       |    ECL_SRC_PHYSICAL_BUTTON = 0,  /**< 물리 버튼 */
+  200|       |    ECL_SRC_AVN,                  /**< AVN */
+  201|       |    ECL_SRC_VOICE,                /**< 음성 */
+  202|       |    ECL_SRC_MOBILE_APP            /**< 모바일 앱 */
+  203|       |} ecl_source_t;
+  204|       |
+  205|       |/**
+  206|       | * @brief   원시 입력 묶음 (OEM-IF-001~003, 007~009). 영상·음성·식별자 필드는 없다 (REQ-Q-002).
+  207|       | *
+  208|       | * @ai_model        claude-sonnet-5-5
+  209|       | * @ai_date         2026-11-27
+  210|       | * @requested_by    DongJoonHan
+  211|       | * @human_reviewed  no
+  212|       | * @reviewed_by     -
+  213|       | * @reviewed_date   -
+  214|       | */
+  215|       |typedef struct
+  216|       |{
+  217|       |    ecl_raw_num_t speed_kph;        /**< 차속 [km/h] */
+  218|       |    ecl_raw_int_t gear;             /**< 기어 코드 (ecl_gear_t) */
+  219|       |    ecl_raw_num_t timestamp_s;      /**< 입력 생성 시각 [s] (source_timestamp_s) */
+  220|       |    ecl_raw_int_t crash_status;     /**< 충돌 상태 코드 (ecl_crash_t) */
+  221|       |    ecl_raw_int_t rear_left_risk;   /**< 좌 후측방 접근위험 (0/1) */
+  222|       |    ecl_raw_int_t rear_right_risk;  /**< 우 후측방 접근위험 (0/1) */
+  223|       |    ecl_raw_int_t fire;             /**< 화재 감지 (0/1) */
+  224|       |    ecl_raw_int_t overtemp;         /**< 과온 감지 (0/1) */
+  225|       |    ecl_raw_int_t adult_present;    /**< 성인 존재 (0/1) */
+  226|       |    ecl_raw_int_t isofix_left;      /**< 좌 ISOFIX 연결 (0/1) */
+  227|       |    ecl_raw_int_t isofix_right;     /**< 우 ISOFIX 연결 (0/1) */
+  228|       |    ecl_raw_int_t ignition_on;      /**< 점화 상태 (0/1) */
+  229|       |    ecl_raw_int_t sensor_fault;     /**< 센서 고장 (0/1) */
+  230|       |} ecl_raw_snapshot_t;
+  231|       |
+  232|       |/**
+  233|       | * @brief   원시 운전자 명령 (OEM-IF-004).
+  234|       | *
+  235|       | * @ai_model        claude-sonnet-5-5
+  236|       | * @ai_date         2026-11-27
+  237|       | * @requested_by    DongJoonHan
+  238|       | * @human_reviewed  no
+  239|       | * @reviewed_by     -
+  240|       | * @reviewed_date   -
+  241|       | */
+  242|       |typedef struct
+  243|       |{
+  244|       |    ecl_raw_int_t side;    /**< 대상 코드 (ecl_side_t) */
+  245|       |    ecl_raw_int_t action;  /**< 동작 코드 (ecl_action_t) */
+  246|       |    ecl_raw_int_t source;  /**< 입력 경로 코드 (ecl_source_t) */
+  247|       |} ecl_raw_command_t;
+  248|       |
+  249|       |/**
+  250|       | * @brief   검증된 수치 값.
+  251|       | *
+  252|       | * @ai_model        claude-sonnet-5-5
+  253|       | * @ai_date         2026-11-27
+  254|       | * @requested_by    DongJoonHan
+  255|       | * @human_reviewed  no
+  256|       | * @reviewed_by     -
+  257|       | * @reviewed_date   -
+  258|       | */
+  259|       |typedef struct
+  260|       |{
+  261|       |    int valid;     /**< 1 이면 유효 */
+  262|       |    double value;  /**< 유효할 때의 값 */
+  263|       |} ecl_val_num_t;
+  264|       |
+  265|       |/**
+  266|       | * @brief   검증된 정수 코드 값 (불리언은 0 또는 1).
+  267|       | *
+  268|       | * @ai_model        claude-sonnet-5-5
+  269|       | * @ai_date         2026-11-27
+  270|       | * @requested_by    DongJoonHan
+  271|       | * @human_reviewed  no
+  272|       | * @reviewed_by     -
+  273|       | * @reviewed_date   -
+  274|       | */
+  275|       |typedef struct
+  276|       |{
+  277|       |    int valid;  /**< 1 이면 유효 */
+  278|       |    int value;  /**< 유효할 때의 값 */
+  279|       |} ecl_val_int_t;
+  280|       |
+  281|       |/**
+  282|       | * @brief   검증 입력: 필드마다 유효성이 표시된 입력 묶음.
+  283|       | *
+  284|       | * @ai_model        claude-sonnet-5-5
+  285|       | * @ai_date         2026-11-27
+  286|       | * @requested_by    DongJoonHan
+  287|       | * @human_reviewed  no
+  288|       | * @reviewed_by     -
+  289|       | * @reviewed_date   -
+  290|       | */
+  291|       |typedef struct
+  292|       |{
+  293|       |    ecl_val_num_t speed_kph;        /**< 차속 */
+  294|       |    ecl_val_int_t gear;             /**< 기어 */
+  295|       |    ecl_val_num_t timestamp_s;      /**< 입력 시각 */
+  296|       |    ecl_val_int_t crash_status;     /**< 충돌 상태 */
+  297|       |    ecl_val_int_t rear_left_risk;   /**< 좌 접근위험 */
+  298|       |    ecl_val_int_t rear_right_risk;  /**< 우 접근위험 */
+  299|       |    ecl_val_int_t fire;             /**< 화재 */
+  300|       |    ecl_val_int_t overtemp;         /**< 과온 */
+  301|       |    ecl_val_int_t adult_present;    /**< 성인 존재 */
+  302|       |    ecl_val_int_t isofix_left;      /**< 좌 ISOFIX */
+  303|       |    ecl_val_int_t isofix_right;     /**< 우 ISOFIX */
+  304|       |    ecl_val_int_t ignition_on;      /**< 점화 */
+  305|       |    ecl_val_int_t sensor_fault;     /**< 센서 고장 */
+  306|       |    int stale;                      /**< 1 이면 입력 묶음이 신선하지 않음 */
+  307|       |    int all_valid;                  /**< 1 이면 모든 필수 입력이 유효하고 신선함 */
+  308|       |} ecl_validated_t;
+  309|       |
+  310|       |/**
+  311|       | * @brief   도어 출력 (OEM-IF-005).
+  312|       | *
+  313|       | * @ai_model        claude-sonnet-5-5
+  314|       | * @ai_date         2026-11-27
+  315|       | * @requested_by    DongJoonHan
+  316|       | * @human_reviewed  no
+  317|       | * @reviewed_by     -
+  318|       | * @reviewed_date   -
+  319|       | */
+  320|       |typedef enum
+  321|       |{
+  322|       |    ECL_OUT_RELEASE = 0,  /**< 해제 */
+  323|       |    ECL_OUT_LOCK          /**< 잠금 */
+  324|       |} ecl_output_t;
+  325|       |
+  326|       |/**
+  327|       | * @brief   제어 상태 (SRS 1.4절).
+  328|       | *
+  329|       | * @ai_model        claude-sonnet-5-5
+  330|       | * @ai_date         2026-11-27
+  331|       | * @requested_by    DongJoonHan
+  332|       | * @human_reviewed  no
+  333|       | * @reviewed_by     -
+  334|       | * @reviewed_date   -
+  335|       | */
+  336|       |typedef enum
+  337|       |{
+  338|       |    ECL_STATE_ACTIVE = 0,  /**< 정상 */
+  339|       |    ECL_STATE_DEGRADED,    /**< 입력 오류 또는 stale */
+  340|       |    ECL_STATE_FAULT,       /**< 센서 고장 */
+  341|       |    ECL_STATE_OFF          /**< 점화 꺼짐 */
+  342|       |} ecl_state_t;
+  343|       |
+  344|       |/**
+  345|       | * @brief   출력을 정한 규칙 (priority_reason, SRS 1.3절 순위).
+  346|       | *
+  347|       | * @ai_model        claude-sonnet-5-5
+  348|       | * @ai_date         2026-11-27
+  349|       | * @requested_by    DongJoonHan
+  350|       | * @human_reviewed  no
+  351|       | * @reviewed_by     -
+  352|       | * @reviewed_date   -
+  353|       | */
+  354|       |typedef enum
+  355|       |{
+  356|       |    ECL_PRIO_SENSOR_FAULT = 1,  /**< 규칙 1 */
+  357|       |    ECL_PRIO_CRASH,             /**< 규칙 2 */
+  358|       |    ECL_PRIO_APPROACH,          /**< 규칙 3 */
+  359|       |    ECL_PRIO_EMERGENCY_RELEASE, /**< 규칙 4 */
+  360|       |    ECL_PRIO_IGNITION_OFF,      /**< 규칙 5 */
+  361|       |    ECL_PRIO_ISOFIX,            /**< 규칙 6 */
+  362|       |    ECL_PRIO_AUTO_LOCK,         /**< 규칙 7 */
+  363|       |    ECL_PRIO_DRIVER_CMD,        /**< 규칙 8 */
+  364|       |    ECL_PRIO_HOLD               /**< 규칙 9 */
+  365|       |} ecl_priority_t;
+  366|       |
+  367|       |/**
+  368|       | * @brief   이유코드 (SRS 부록 A).
+  369|       | *
+  370|       | * @ai_model        claude-sonnet-5-5
+  371|       | * @ai_date         2026-11-27
+  372|       | * @requested_by    DongJoonHan
+  373|       | * @human_reviewed  no
+  374|       | * @reviewed_by     -
+  375|       | * @reviewed_date   -
+  376|       | */
+  377|       |typedef enum
+  378|       |{
+  379|       |    ECL_REASON_NONE = 0,           /**< 변화 없음 */
+  380|       |    ECL_REASON_SENSOR_FAULT,       /**< 센서 고장으로 출력 유지 */
+  381|       |    ECL_REASON_CRASH_CONFIRMED,    /**< 충돌 확정으로 해제 */
+  382|       |    ECL_REASON_CRASH_PENDING,      /**< 충돌 판정 중 */
+  383|       |    ECL_REASON_APPROACH_RISK_HOLD, /**< 접근위험으로 잠금 유지 */
+  384|       |    ECL_REASON_OVERRIDE,           /**< 접근위험 억제 override */
+  385|       |    ECL_REASON_FIRE,               /**< 화재로 해제 */
+  386|       |    ECL_REASON_OVERTEMP,           /**< 과온으로 해제 */
+  387|       |    ECL_REASON_ADULT_PRESENT,      /**< 성인 탑승으로 해제 */
+  388|       |    ECL_REASON_IGNITION_OFF,       /**< 점화 꺼짐으로 해제 */
+  389|       |    ECL_REASON_ISOFIX_LEFT,        /**< 좌 ISOFIX 로 좌 잠금 */
+  390|       |    ECL_REASON_ISOFIX_RIGHT,       /**< 우 ISOFIX 로 우 잠금 */
+  391|       |    ECL_REASON_AUTO_LOCK_MOVING,   /**< 이동 시작으로 잠금 */
+  392|       |    ECL_REASON_DRIVER_CMD,         /**< 운전자 명령 적용 */
+  393|       |    ECL_REASON_CMD_REJECTED_INVALID, /**< 형식 오류 명령 거절 */
+  394|       |    ECL_REASON_CMD_REJECTED_EXTRA,   /**< 같은 주기의 추가 명령 거절 */
+  395|       |    ECL_REASON_CMD_REJECTED_MOVING,  /**< 이동 중 명령 미적용 */
+  396|       |    ECL_REASON_INPUT_INVALID,      /**< 입력 INVALID */
+  397|       |    ECL_REASON_INPUT_STALE         /**< 입력 stale */
+  398|       |} ecl_reason_t;
+  399|       |
+  400|       |/**
+  401|       | * @brief   경고코드: sensor_fault 가 유효한 TRUE.
+  402|       | *
+  403|       | * @ai_model        claude-sonnet-5-5
+  404|       | * @ai_date         2026-11-27
+  405|       | * @requested_by    DongJoonHan
+  406|       | * @human_reviewed  no
+  407|       | * @reviewed_by     -
+  408|       | * @reviewed_date   -
+  409|       | */
+  410|      1|#define ECL_WARN_SENSOR_FAULT 0x1u
+  411|       |
+  412|       |/**
+  413|       | * @brief   경고코드: 필수 입력이 INVALID.
+  414|       | *
+  415|       | * @ai_model        claude-sonnet-5-5
+  416|       | * @ai_date         2026-11-27
+  417|       | * @requested_by    DongJoonHan
+  418|       | * @human_reviewed  no
+  419|       | * @reviewed_by     -
+  420|       | * @reviewed_date   -
+  421|       | */
+  422|      0|#define ECL_WARN_INPUT_INVALID 0x2u
+  423|       |
+  424|       |/**
+  425|       | * @brief   경고코드: 입력 묶음이 stale.
+  426|       | *
+  427|       | * @ai_model        claude-sonnet-5-5
+  428|       | * @ai_date         2026-11-27
+  429|       | * @requested_by    DongJoonHan
+  430|       | * @human_reviewed  no
+  431|       | * @reviewed_by     -
+  432|       | * @reviewed_date   -
+  433|       | */
+  434|      0|#define ECL_WARN_INPUT_STALE 0x4u
+  435|       |
+  436|       |/**
+  437|       | * @brief   운전자 명령 채택 결과.
+  438|       | *
+  439|       | * @ai_model        claude-sonnet-5-5
+  440|       | * @ai_date         2026-11-27
+  441|       | * @requested_by    DongJoonHan
+  442|       | * @human_reviewed  no
+  443|       | * @reviewed_by     -
+  444|       | * @reviewed_date   -
+  445|       | */
+  446|       |typedef struct
+  447|       |{
+  448|       |    int accepted;           /**< 1 이면 유효한 명령 1건을 채택함 */
+  449|       |    ecl_side_t side;        /**< 채택한 명령의 대상 */
+  450|       |    ecl_action_t action;    /**< 채택한 명령의 동작 */
+  451|       |    ecl_source_t source;    /**< 채택한 명령의 입력 경로 */
+  452|       |    double request_time_s;  /**< 채택한 명령의 요청 시각 [s] */
+  453|       |    ecl_reason_t note;      /**< NONE 또는 CMD_REJECTED_* */
+  454|       |    size_t extra_rejected;  /**< 같은 주기에 거절한 추가 명령 수 */
+  455|       |} ecl_command_result_t;
+  456|       |
+  457|       |/**
+  458|       | * @brief   상태 판정 결과.
+  459|       | *
+  460|       | * @ai_model        claude-sonnet-5-5
+  461|       | * @ai_date         2026-11-27
+  462|       | * @requested_by    DongJoonHan
+  463|       | * @human_reviewed  no
+  464|       | * @reviewed_by     -
+  465|       | * @reviewed_date   -
+  466|       | */
+  467|       |typedef struct
+  468|       |{
+  469|       |    ecl_state_t state;  /**< 제어 상태 */
+  470|       |    unsigned warnings;  /**< ECL_WARN_* 의 비트 합 */
+  471|       |} ecl_status_result_t;
+  472|       |
+  473|       |/**
+  474|       | * @brief   규칙 평가 결정 (공개 출력).
+  475|       | *
+  476|       | * @ai_model        claude-sonnet-5-5
+  477|       | * @ai_date         2026-11-27
+  478|       | * @requested_by    DongJoonHan
+  479|       | * @human_reviewed  no
+  480|       | * @reviewed_by     -
+  481|       | * @reviewed_date   -
+  482|       | */
+  483|       |typedef struct
+  484|       |{
+  485|       |    ecl_output_t left;              /**< 좌 도어 출력 */
+  486|       |    ecl_output_t right;             /**< 우 도어 출력 */
+  487|       |    ecl_priority_t priority_reason; /**< 출력을 정한 규칙 */
+  488|       |    ecl_reason_t reason_code;       /**< 이유코드 */
+  489|       |    ecl_reason_t command_note;      /**< 명령 거절·미적용 이유 */
+  490|       |} ecl_decision_t;
+  491|       |
+  492|       |/**
+  493|       | * @brief   평가주기 한 번의 공개 결과.
+  494|       | *
+  495|       | * @ai_model        claude-sonnet-5-5
+  496|       | * @ai_date         2026-11-27
+  497|       | * @requested_by    DongJoonHan
+  498|       | * @human_reviewed  no
+  499|       | * @reviewed_by     -
+  500|       | * @reviewed_date   -
+  501|       | */
+  502|       |typedef struct
+  503|       |{
+  504|       |    ecl_decision_t decision;  /**< 출력과 이유 */
+  505|       |    ecl_state_t state;        /**< 제어 상태 */
+  506|       |    unsigned warnings;        /**< 경고코드 비트 합 */
+  507|       |} ecl_cycle_result_t;
+  508|       |
+  509|       |#ifdef __cplusplus
+  510|       |}
+  511|       |#endif
+  512|       |
+  513|       |#endif /* ECL_ECL_TYPES_H */
+
+/workspace/src/ecl/command_intake.c:
+    1|       |/**
+    2|       | * @file    command_intake.c
+    3|       | * @brief   운전자 명령 접수 모듈 구현 (DD-M-002).
+    4|       | * @satisfies ARCH-C-002, REQ-F-006, REQ-F-007, REQ-F-008, REQ-F-009, REQ-F-018, REQ-F-019
+    5|       | *
+    6|       | * @ai_model        claude-sonnet-5-5
+    7|       | * @ai_date         2026-11-27
+    8|       | * @requested_by    DongJoonHan
+    9|       | * @human_reviewed  no
+   10|       | * @reviewed_by     -
+   11|       | * @reviewed_date   -
+   12|       | */
+   13|       |#include "ecl/command_intake.h"
+   14|       |
+   15|       |#include <stddef.h>
+   16|       |
+   17|       |static const int k_side_code_max = 2;
+   18|       |static const int k_action_code_max = 1;
+   19|       |static const int k_source_code_max = 3;
+   20|       |
+   21|       |static int code_in_range(const ecl_raw_int_t* code, int lo, int hi)
+   22|      0|{
+   23|      0|    return (code->present != 0) && (code->value >= lo) && (code->value <= hi);
+  ------------------
+  |  Branch (23:12): [True: 0, False: 0]
+  |  Branch (23:36): [True: 0, False: 0]
+  |  Branch (23:59): [True: 0, False: 0]
+  ------------------
+  |---> MC/DC Decision Region (23:12) to (23:78)
+  |
+  |  Number of Conditions: 3
+  |     Condition C1 --> (23:12)
+  |     Condition C2 --> (23:36)
+  |     Condition C3 --> (23:59)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     None.
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  C3-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+   24|      0|}
+   25|       |
+   26|       |static int command_is_valid(const ecl_raw_command_t* cmd)
+   27|      0|{
+   28|      0|    return code_in_range(&cmd->side, 0, k_side_code_max) &&
+  ------------------
+  |  Branch (28:12): [True: 0, False: 0]
+  ------------------
+   29|      0|           code_in_range(&cmd->action, 0, k_action_code_max) &&
+  ------------------
+  |  Branch (29:12): [True: 0, False: 0]
+  ------------------
+   30|      0|           code_in_range(&cmd->source, 0, k_source_code_max);
+  ------------------
+  |  Branch (30:12): [True: 0, False: 0]
+  ------------------
+  |---> MC/DC Decision Region (28:12) to (30:61)
+  |
+  |  Number of Conditions: 3
+  |     Condition C1 --> (28:12)
+  |     Condition C2 --> (29:12)
+  |     Condition C3 --> (30:12)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     None.
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  C3-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+   31|      0|}
+   32|       |
+   33|       |static ecl_command_result_t take_first(const ecl_raw_command_t* cmd, double request_time_s)
+   34|      0|{
+   35|      0|    ecl_command_result_t result = {0};
+   36|       |
+   37|      0|    if (command_is_valid(cmd))
+  ------------------
+  |  Branch (37:9): [True: 0, False: 0]
+  ------------------
+   38|      0|    {
+   39|      0|        result.accepted = 1;
+   40|      0|        result.side = (ecl_side_t)cmd->side.value;
+   41|      0|        result.action = (ecl_action_t)cmd->action.value;
+   42|      0|        result.source = (ecl_source_t)cmd->source.value;
+   43|      0|        result.request_time_s = request_time_s;
+   44|      0|        result.note = ECL_REASON_NONE;
+   45|      0|    }
+   46|      0|    else
+   47|      0|    {
+   48|      0|        result.note = ECL_REASON_CMD_REJECTED_INVALID;
+   49|      0|    }
+   50|       |
+   51|      0|    return result;
+   52|      0|}
+   53|       |
+   54|       |static ecl_command_result_t mark_extra(ecl_command_result_t result, size_t count)
+   55|      0|{
+   56|      0|    ecl_command_result_t marked = result;
+   57|       |
+   58|      0|    if (count > 1U)
+  ------------------
+  |  Branch (58:9): [True: 0, False: 0]
+  ------------------
+   59|      0|    {
+   60|      0|        marked.extra_rejected = count - 1U;
+   61|      0|        if (result.accepted != 0)
+  ------------------
+  |  Branch (61:13): [True: 0, False: 0]
+  ------------------
+   62|      0|        {
+   63|      0|            marked.note = ECL_REASON_CMD_REJECTED_EXTRA;
+   64|      0|        }
+   65|      0|    }
+   66|       |
+   67|      0|    return marked;
+   68|      0|}
+   69|       |
+   70|       |ecl_status_t ecl_command_intake(const ecl_raw_command_t* cmds, size_t count, double request_time_s,
+   71|       |                                ecl_command_result_t* out)
+   72|      1|{
+   73|      1|    ecl_status_t result = ECL_OK;
+   74|      1|    ecl_command_result_t taken = {0};
+   75|       |
+   76|      1|    if ((out == NULL) || ((cmds == NULL) && (count > 0U)))
+  ------------------
+  |  Branch (76:9): [True: 0, False: 1]
+  |  Branch (76:27): [True: 1, False: 0]
+  |  Branch (76:45): [True: 0, False: 1]
+  ------------------
+  |---> MC/DC Decision Region (76:9) to (76:58)
+  |
+  |  Number of Conditions: 3
+  |     Condition C1 --> (76:9)
+  |     Condition C2 --> (76:27)
+  |     Condition C3 --> (76:45)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2, C3    Result
+  |  1 { F,  T,  F  = F      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  C3-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+   77|      0|    {
+   78|      0|        result = ECL_ERR_NULL_ARG;
+   79|      0|    }
+   80|      1|    else
+   81|      1|    {
+   82|      1|        if (count > 0U)
+  ------------------
+  |  Branch (82:13): [True: 0, False: 1]
+  ------------------
+   83|      0|        {
+   84|      0|            taken = mark_extra(take_first(cmds, request_time_s), count);
+   85|      0|        }
+   86|      1|        *out = taken;
+   87|      1|    }
+   88|       |
+   89|      1|    return result;
+   90|      1|}
+
+/workspace/src/ecl/controller.c:
+    1|       |/**
+    2|       | * @file    controller.c
+    3|       | * @brief   제어기 모듈 구현 (DD-M-006).
+    4|       | * @satisfies ARCH-C-006, REQ-F-013, REQ-F-015, REQ-F-016, REQ-Q-001
+    5|       | *
+    6|       | * @ai_model        claude-sonnet-5-5
+    7|       | * @ai_date         2026-11-27
+    8|       | * @requested_by    DongJoonHan
+    9|       | * @human_reviewed  no
+   10|       | * @reviewed_by     -
+   11|       | * @reviewed_date   -
+   12|       | */
+   13|       |#include "ecl/controller.h"
+   14|       |
+   15|       |#include <stddef.h>
+   16|       |
+   17|       |#include "ecl/command_intake.h"
+   18|       |#include "ecl/input_validation.h"
+   19|       |#include "ecl/rule_engine.h"
+   20|       |#include "ecl/status_eval.h"
+   21|       |
+   22|       |ecl_status_t ecl_controller_init(ecl_controller_t* ctl)
+   23|      2|{
+   24|      2|    ecl_status_t result = ECL_OK;
+   25|       |
+   26|      2|    if (ctl == NULL)
+  ------------------
+  |  Branch (26:9): [True: 0, False: 2]
+  ------------------
+   27|      0|    {
+   28|      0|        result = ECL_ERR_NULL_ARG;
+   29|      0|    }
+   30|      2|    else
+   31|      2|    {
+   32|      2|        ctl->confirmed.left = ECL_OUT_RELEASE;
+   33|      2|        ctl->confirmed.right = ECL_OUT_RELEASE;
+   34|      2|        ctl->confirmed.priority_reason = ECL_PRIO_HOLD;
+   35|      2|        ctl->confirmed.reason_code = ECL_REASON_NONE;
+   36|      2|        ctl->confirmed.command_note = ECL_REASON_NONE;
+   37|      2|    }
+   38|       |
+   39|      2|    return result;
+   40|      2|}
+   41|       |
+   42|       |/* 운전자 명령의 요청 시각은 입력 묶음의 timestamp 이다 (REQ-F-008). 무효이면 0.0 이다. */
+   43|       |static double request_time_of(const ecl_validated_t* validated)
+   44|      1|{
+   45|      1|    double time_s = 0.0;
+   46|       |
+   47|      1|    if (validated->timestamp_s.valid != 0)
+  ------------------
+  |  Branch (47:9): [True: 1, False: 0]
+  ------------------
+   48|      1|    {
+   49|      1|        time_s = validated->timestamp_s.value;
+   50|      1|    }
+   51|       |
+   52|      1|    return time_s;
+   53|      1|}
+   54|       |
+   55|       |/* 하위 단계는 부수효과가 없는 계산이므로 모두 실행한 뒤 오류를 합산한다.
+   56|       | * 이 모듈의 하위 호출이 돌려줄 수 있는 오류는 ECL_ERR_NULL_ARG 뿐이다 (명령 배열 널 + 개수 > 0). */
+   57|       |static ecl_status_t run_stages(const ecl_controller_t* ctl, const ecl_raw_snapshot_t* raw,
+   58|       |                               const ecl_raw_command_t* cmds, size_t count, double eval_time_s,
+   59|       |                               ecl_cycle_result_t* staged)
+   60|      1|{
+   61|      1|    ecl_validated_t validated = {0};
+   62|      1|    ecl_command_result_t command = {0};
+   63|      1|    ecl_status_result_t status = {ECL_STATE_ACTIVE, 0U};
+   64|      1|    unsigned errors = 0U;
+   65|       |
+   66|      1|    errors |= (unsigned)ecl_input_validate(raw, eval_time_s, &validated);
+   67|      1|    errors |= (unsigned)ecl_command_intake(cmds, count, request_time_of(&validated), &command);
+   68|      1|    errors |= (unsigned)ecl_status_evaluate(&validated, &status);
+   69|      1|    errors |= (unsigned)ecl_rule_decide(&validated, &command, &ctl->confirmed, &staged->decision);
+   70|      1|    staged->state = status.state;
+   71|      1|    staged->warnings = status.warnings;
+   72|       |
+   73|      1|    return (errors == 0U) ? ECL_OK : ECL_ERR_NULL_ARG;
+  ------------------
+  |  Branch (73:12): [True: 1, False: 0]
+  ------------------
+   74|      1|}
+   75|       |
+   76|       |ecl_status_t ecl_controller_step(ecl_controller_t* ctl, const ecl_raw_snapshot_t* raw,
+   77|       |                                 const ecl_raw_command_t* cmds, size_t count, double eval_time_s,
+   78|       |                                 ecl_cycle_result_t* out)
+   79|      1|{
+   80|      1|    ecl_status_t result = ECL_OK;
+   81|      1|    ecl_cycle_result_t staged = {{ECL_OUT_RELEASE, ECL_OUT_RELEASE, ECL_PRIO_HOLD, ECL_REASON_NONE,
+   82|      1|                                  ECL_REASON_NONE},
+   83|      1|                                 ECL_STATE_ACTIVE, 0U};
+   84|       |
+   85|      1|    if ((ctl == NULL) || (raw == NULL) || (out == NULL))
+  ------------------
+  |  Branch (85:9): [True: 0, False: 1]
+  |  Branch (85:26): [True: 0, False: 1]
+  |  Branch (85:43): [True: 0, False: 1]
+  ------------------
+  |---> MC/DC Decision Region (85:9) to (85:56)
+  |
+  |  Number of Conditions: 3
+  |     Condition C1 --> (85:9)
+  |     Condition C2 --> (85:26)
+  |     Condition C3 --> (85:43)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2, C3    Result
+  |  1 { F,  F,  F  = F      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  C3-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+   86|      0|    {
+   87|      0|        result = ECL_ERR_NULL_ARG;
+   88|      0|    }
+   89|      1|    else
+   90|      1|    {
+   91|      1|        result = run_stages(ctl, raw, cmds, count, eval_time_s, &staged);
+   92|      1|        if (result == ECL_OK)
+  ------------------
+  |  Branch (92:13): [True: 1, False: 0]
+  ------------------
+   93|      1|        {
+   94|      1|            ctl->confirmed = staged.decision;
+   95|      1|            *out = staged;
+   96|      1|        }
+   97|      1|    }
+   98|       |
+   99|      1|    return result;
+  100|      1|}
+
+/workspace/src/ecl/input_validation.c:
+    1|       |/**
+    2|       | * @file    input_validation.c
+    3|       | * @brief   원시 입력 묶음 검증 모듈 구현 (DD-M-001).
+    4|       | * @satisfies ARCH-C-001, REQ-F-001, REQ-F-002, REQ-F-003, REQ-F-004, REQ-F-005, REQ-S-003, REQ-S-008
+    5|       | *
+    6|       | * @ai_model        claude-sonnet-5-5
+    7|       | * @ai_date         2026-11-27
+    8|       | * @requested_by    DongJoonHan
+    9|       | * @human_reviewed  no
+   10|       | * @reviewed_by     -
+   11|       | * @reviewed_date   -
+   12|       | */
+   13|       |#include "ecl/input_validation.h"
+   14|       |
+   15|       |#include <stddef.h>
+   16|       |
+   17|       |static const int k_gear_code_max = 3;
+   18|       |static const int k_crash_code_max = 2;
+   19|       |static const int k_field_count = 13;
+   20|       |
+   21|       |static int is_finite_number(double value)
+   22|     10|{
+   23|     10|    return (value - value) == 0.0;
+   24|     10|}
+   25|       |
+   26|       |static int num_in_range(const ecl_raw_num_t* raw, double lo, double hi)
+   27|      5|{
+   28|      5|    return (raw->present != 0) && is_finite_number(raw->value) && (raw->value >= lo) &&
+  ------------------
+  |  Branch (28:12): [True: 5, False: 0]
+  |  Branch (28:35): [True: 5, False: 0]
+  |  Branch (28:67): [True: 5, False: 0]
+  ------------------
+   29|      5|           (raw->value <= hi);
+  ------------------
+  |  Branch (29:12): [True: 4, False: 1]
+  ------------------
+  |---> MC/DC Decision Region (28:12) to (29:30)
+  |
+  |  Number of Conditions: 4
+  |     Condition C1 --> (28:12)
+  |     Condition C2 --> (28:35)
+  |     Condition C3 --> (28:67)
+  |     Condition C4 --> (29:12)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2, C3, C4    Result
+  |  1 { T,  T,  T,  F  = F      }
+  |  2 { T,  T,  T,  T  = T      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  C3-Pair: not covered
+  |  C4-Pair: covered: (1,2)
+  |  MC/DC Coverage for Decision: 25.00%
+  |
+  ------------------
+   30|      5|}
+   31|       |
+   32|       |static int int_in_range(const ecl_raw_int_t* raw, int lo, int hi)
+   33|     55|{
+   34|     55|    return (raw->present != 0) && (raw->value >= lo) && (raw->value <= hi);
+  ------------------
+  |  Branch (34:12): [True: 55, False: 0]
+  |  Branch (34:35): [True: 55, False: 0]
+  |  Branch (34:57): [True: 55, False: 0]
+  ------------------
+  |---> MC/DC Decision Region (34:12) to (34:75)
+  |
+  |  Number of Conditions: 3
+  |     Condition C1 --> (34:12)
+  |     Condition C2 --> (34:35)
+  |     Condition C3 --> (34:57)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2, C3    Result
+  |  1 { T,  T,  T  = T      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  C3-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+   35|     55|}
+   36|       |
+   37|       |static ecl_val_num_t to_num(const ecl_raw_num_t* raw, double lo, double hi)
+   38|      5|{
+   39|      5|    ecl_val_num_t result = {0, 0.0};
+   40|       |
+   41|      5|    if (num_in_range(raw, lo, hi))
+  ------------------
+  |  Branch (41:9): [True: 4, False: 1]
+  ------------------
+   42|      4|    {
+   43|      4|        result.valid = 1;
+   44|      4|        result.value = raw->value;
+   45|      4|    }
+   46|       |
+   47|      5|    return result;
+   48|      5|}
+   49|       |
+   50|       |static ecl_val_num_t to_finite_num(const ecl_raw_num_t* raw)
+   51|      5|{
+   52|      5|    ecl_val_num_t result = {0, 0.0};
+   53|       |
+   54|      5|    if ((raw->present != 0) && is_finite_number(raw->value))
+  ------------------
+  |  Branch (54:9): [True: 5, False: 0]
+  |  Branch (54:32): [True: 5, False: 0]
+  ------------------
+  |---> MC/DC Decision Region (54:9) to (54:60)
+  |
+  |  Number of Conditions: 2
+  |     Condition C1 --> (54:9)
+  |     Condition C2 --> (54:32)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2    Result
+  |  1 { T,  T  = T      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+   55|      5|    {
+   56|      5|        result.valid = 1;
+   57|      5|        result.value = raw->value;
+   58|      5|    }
+   59|       |
+   60|      5|    return result;
+   61|      5|}
+   62|       |
+   63|       |static ecl_val_int_t to_int(const ecl_raw_int_t* raw, int lo, int hi)
+   64|     55|{
+   65|     55|    ecl_val_int_t result = {0, 0};
+   66|       |
+   67|     55|    if (int_in_range(raw, lo, hi))
+  ------------------
+  |  Branch (67:9): [True: 55, False: 0]
+  ------------------
+   68|     55|    {
+   69|     55|        result.valid = 1;
+   70|     55|        result.value = raw->value;
+   71|     55|    }
+   72|       |
+   73|     55|    return result;
+   74|     55|}
+   75|       |
+   76|       |static ecl_validated_t validate_fields(const ecl_raw_snapshot_t* raw)
+   77|      5|{
+   78|      5|    ecl_validated_t v = {0};
+   79|       |
+   80|      5|    v.speed_kph = to_num(&raw->speed_kph, ECL_SPEED_MIN_KPH, ECL_SPEED_MAX_KPH);
+   81|      5|    v.gear = to_int(&raw->gear, 0, k_gear_code_max);
+   82|      5|    v.timestamp_s = to_finite_num(&raw->timestamp_s);
+   83|      5|    v.crash_status = to_int(&raw->crash_status, 0, k_crash_code_max);
+   84|      5|    v.rear_left_risk = to_int(&raw->rear_left_risk, 0, 1);
+   85|      5|    v.rear_right_risk = to_int(&raw->rear_right_risk, 0, 1);
+   86|      5|    v.fire = to_int(&raw->fire, 0, 1);
+   87|      5|    v.overtemp = to_int(&raw->overtemp, 0, 1);
+   88|      5|    v.adult_present = to_int(&raw->adult_present, 0, 1);
+   89|      5|    v.isofix_left = to_int(&raw->isofix_left, 0, 1);
+   90|      5|    v.isofix_right = to_int(&raw->isofix_right, 0, 1);
+   91|      5|    v.ignition_on = to_int(&raw->ignition_on, 0, 1);
+   92|      5|    v.sensor_fault = to_int(&raw->sensor_fault, 0, 1);
+   93|       |
+   94|      5|    return v;
+   95|      5|}
+   96|       |
+   97|       |static int count_valid_fields(const ecl_validated_t* v)
+   98|      4|{
+   99|      4|    return v->speed_kph.valid + v->gear.valid + v->timestamp_s.valid + v->crash_status.valid +
+  100|      4|           v->rear_left_risk.valid + v->rear_right_risk.valid + v->fire.valid +
+  101|      4|           v->overtemp.valid + v->adult_present.valid + v->isofix_left.valid +
+  102|      4|           v->isofix_right.valid + v->ignition_on.valid + v->sensor_fault.valid;
+  103|      4|}
+  104|       |
+  105|       |static ecl_validated_t invalidate_all(int stale)
+  106|      1|{
+  107|      1|    ecl_validated_t result = {0};
+  108|       |
+  109|      1|    result.stale = stale;
+  110|       |
+  111|      1|    return result;
+  112|      1|}
+  113|       |
+  114|       |static ecl_validated_t apply_freshness(ecl_validated_t v, double eval_time_s)
+  115|      5|{
+  116|      5|    ecl_validated_t result = v;
+  117|       |
+  118|      5|    if (v.timestamp_s.valid == 0)
+  ------------------
+  |  Branch (118:9): [True: 0, False: 5]
+  ------------------
+  119|      0|    {
+  120|      0|        result = invalidate_all(0);
+  121|      0|    }
+  122|      5|    else if ((eval_time_s - v.timestamp_s.value) > ECL_STALE_LIMIT_S)
+  ------------------
+  |  Branch (122:14): [True: 1, False: 4]
+  ------------------
+  123|      1|    {
+  124|      1|        result = invalidate_all(1);
+  125|      1|    }
+  126|      4|    else
+  127|      4|    {
+  128|      4|        result.all_valid = (count_valid_fields(&v) == k_field_count) ? 1 : 0;
+  ------------------
+  |  Branch (128:28): [True: 3, False: 1]
+  ------------------
+  129|      4|    }
+  130|       |
+  131|      5|    return result;
+  132|      5|}
+  133|       |
+  134|       |ecl_status_t ecl_input_validate(const ecl_raw_snapshot_t* raw, double eval_time_s,
+  135|       |                                ecl_validated_t* out)
+  136|      5|{
+  137|      5|    ecl_status_t result = ECL_OK;
+  138|       |
+  139|      5|    if ((raw == NULL) || (out == NULL))
+  ------------------
+  |  Branch (139:9): [True: 0, False: 5]
+  |  Branch (139:26): [True: 0, False: 5]
+  ------------------
+  |---> MC/DC Decision Region (139:9) to (139:39)
+  |
+  |  Number of Conditions: 2
+  |     Condition C1 --> (139:9)
+  |     Condition C2 --> (139:26)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2    Result
+  |  1 { F,  F  = F      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+  140|      0|    {
+  141|      0|        result = ECL_ERR_NULL_ARG;
+  142|      0|    }
+  143|      5|    else
+  144|      5|    {
+  145|      5|        *out = apply_freshness(validate_fields(raw), eval_time_s);
+  146|      5|    }
+  147|       |
+  148|      5|    return result;
+  149|      5|}
+
+/workspace/src/ecl/rule_engine.c:
+    1|       |/**
+    2|       | * @file    rule_engine.c
+    3|       | * @brief   규칙 평가 모듈 구현 (DD-M-004). 이터레이션 1: 규칙 1(SENSOR_FAULT)과 HOLD.
+    4|       | * @satisfies ARCH-C-004, REQ-F-010, REQ-F-011, REQ-F-012, REQ-F-020, REQ-S-004
+    5|       | *
+    6|       | * @ai_model        claude-sonnet-5-5
+    7|       | * @ai_date         2026-11-27
+    8|       | * @requested_by    DongJoonHan
+    9|       | * @human_reviewed  no
+   10|       | * @reviewed_by     -
+   11|       | * @reviewed_date   -
+   12|       | */
+   13|       |#include "ecl/rule_engine.h"
+   14|       |
+   15|       |#include <stddef.h>
+   16|       |
+   17|       |/**
+   18|       | * @brief   규칙 하나가 낸 효과 (모듈 내부 형식).
+   19|       | *
+   20|       | * @ai_model        claude-sonnet-5-5
+   21|       | * @ai_date         2026-11-27
+   22|       | * @requested_by    DongJoonHan
+   23|       | * @human_reviewed  no
+   24|       | * @reviewed_by     -
+   25|       | * @reviewed_date   -
+   26|       | */
+   27|       |typedef struct
+   28|       |{
+   29|       |    ecl_output_t left;        /**< 좌 도어 출력 */
+   30|       |    ecl_output_t right;       /**< 우 도어 출력 */
+   31|       |    ecl_priority_t priority;  /**< 효과를 낸 규칙 */
+   32|       |    ecl_reason_t reason;      /**< 이유코드 */
+   33|       |} rule_effect_t;
+   34|       |
+   35|       |/**
+   36|       | * @brief   규칙 함수 형식: 적용되면 effect 를 채우고 1, 아니면 0 을 반환한다 (모듈 내부 형식).
+   37|       | *
+   38|       | * @ai_model        claude-sonnet-5-5
+   39|       | * @ai_date         2026-11-27
+   40|       | * @requested_by    DongJoonHan
+   41|       | * @human_reviewed  no
+   42|       | * @reviewed_by     -
+   43|       | * @reviewed_date   -
+   44|       | */
+   45|       |typedef int (*rule_fn)(const ecl_validated_t* in, const ecl_decision_t* confirmed,
+   46|       |                       rule_effect_t* effect);
+   47|       |
+   48|       |/* 규칙 1: sensor_fault 가 유효한 TRUE 이면 확정 출력을 유지한다 (REQ-S-004). */
+   49|       |static int rule_sensor_fault(const ecl_validated_t* in, const ecl_decision_t* confirmed,
+   50|       |                             rule_effect_t* effect)
+   51|      1|{
+   52|      1|    int applies = 0;
+   53|       |
+   54|      1|    if ((in->sensor_fault.valid != 0) && (in->sensor_fault.value == 1))
+  ------------------
+  |  Branch (54:9): [True: 1, False: 0]
+  |  Branch (54:42): [True: 0, False: 1]
+  ------------------
+  |---> MC/DC Decision Region (54:9) to (54:71)
+  |
+  |  Number of Conditions: 2
+  |     Condition C1 --> (54:9)
+  |     Condition C2 --> (54:42)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2    Result
+  |  1 { T,  F  = F      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+   55|      0|    {
+   56|      0|        effect->left = confirmed->left;
+   57|      0|        effect->right = confirmed->right;
+   58|      0|        effect->priority = ECL_PRIO_SENSOR_FAULT;
+   59|      0|        effect->reason = ECL_REASON_SENSOR_FAULT;
+   60|      0|        applies = 1;
+   61|      0|    }
+   62|       |
+   63|      1|    return applies;
+   64|      1|}
+   65|       |
+   66|       |/* 순위 순 규칙표. 이터레이션 2~3 에서 규칙 2~8 을 이 표에 추가한다. */
+   67|       |static const rule_fn k_rules[] = {rule_sensor_fault};
+   68|       |static const size_t k_rule_count = sizeof(k_rules) / sizeof(k_rules[0]);
+   69|       |
+   70|       |static ecl_reason_t hold_reason(const ecl_validated_t* in)
+   71|      1|{
+   72|      1|    ecl_reason_t reason = ECL_REASON_NONE;
+   73|       |
+   74|      1|    if (in->all_valid == 0)
+  ------------------
+  |  Branch (74:9): [True: 0, False: 1]
+  ------------------
+   75|      0|    {
+   76|      0|        reason = (in->stale != 0) ? ECL_REASON_INPUT_STALE : ECL_REASON_INPUT_INVALID;
+  ------------------
+  |  Branch (76:18): [True: 0, False: 0]
+  ------------------
+   77|      0|    }
+   78|       |
+   79|      1|    return reason;
+   80|      1|}
+   81|       |
+   82|       |static int first_applicable_rule(const ecl_validated_t* in, const ecl_decision_t* confirmed,
+   83|       |                                 rule_effect_t* effect)
+   84|      1|{
+   85|      1|    int found = 0;
+   86|      1|    size_t index = 0U;
+   87|       |
+   88|      2|    while (index < k_rule_count)
+  ------------------
+  |  Branch (88:12): [True: 1, False: 1]
+  ------------------
+   89|      1|    {
+   90|      1|        found = k_rules[index](in, confirmed, effect);
+   91|      1|        index = (found != 0) ? k_rule_count : (index + 1U);
+  ------------------
+  |  Branch (91:17): [True: 0, False: 1]
+  ------------------
+   92|      1|    }
+   93|       |
+   94|      1|    return found;
+   95|      1|}
+   96|       |
+   97|       |static ecl_decision_t hold_decision(const ecl_validated_t* in, const ecl_decision_t* confirmed)
+   98|      1|{
+   99|      1|    ecl_decision_t decision = {confirmed->left, confirmed->right, ECL_PRIO_HOLD,
+  100|      1|                               hold_reason(in), ECL_REASON_NONE};
+  101|       |
+  102|      1|    return decision;
+  103|      1|}
+  104|       |
+  105|       |ecl_status_t ecl_rule_decide(const ecl_validated_t* in, const ecl_command_result_t* cmd,
+  106|       |                             const ecl_decision_t* confirmed, ecl_decision_t* out)
+  107|      1|{
+  108|      1|    ecl_status_t result = ECL_OK;
+  109|      1|    rule_effect_t effect = {ECL_OUT_RELEASE, ECL_OUT_RELEASE, ECL_PRIO_HOLD, ECL_REASON_NONE};
+  110|       |
+  111|      1|    if ((in == NULL) || (cmd == NULL) || (confirmed == NULL) || (out == NULL))
+  ------------------
+  |  Branch (111:9): [True: 0, False: 1]
+  |  Branch (111:25): [True: 0, False: 1]
+  |  Branch (111:42): [True: 0, False: 1]
+  |  Branch (111:65): [True: 0, False: 1]
+  ------------------
+  |---> MC/DC Decision Region (111:9) to (111:78)
+  |
+  |  Number of Conditions: 4
+  |     Condition C1 --> (111:9)
+  |     Condition C2 --> (111:25)
+  |     Condition C3 --> (111:42)
+  |     Condition C4 --> (111:65)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2, C3, C4    Result
+  |  1 { F,  F,  F,  F  = F      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  C3-Pair: not covered
+  |  C4-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+  112|      0|    {
+  113|      0|        result = ECL_ERR_NULL_ARG;
+  114|      0|    }
+  115|      1|    else
+  116|      1|    {
+  117|      1|        if (first_applicable_rule(in, confirmed, &effect) != 0)
+  ------------------
+  |  Branch (117:13): [True: 0, False: 1]
+  ------------------
+  118|      0|        {
+  119|      0|            out->left = effect.left;
+  120|      0|            out->right = effect.right;
+  121|      0|            out->priority_reason = effect.priority;
+  122|      0|            out->reason_code = effect.reason;
+  123|      0|        }
+  124|      1|        else
+  125|      1|        {
+  126|      1|            *out = hold_decision(in, confirmed);
+  127|      1|        }
+  128|      1|        out->command_note = cmd->note;
+  129|      1|    }
+  130|       |
+  131|      1|    return result;
+  132|      1|}
+
+/workspace/src/ecl/status_eval.c:
+    1|       |/**
+    2|       | * @file    status_eval.c
+    3|       | * @brief   상태 판정 모듈 구현 (DD-M-003).
+    4|       | * @satisfies ARCH-C-003, REQ-F-014, REQ-S-003, REQ-S-009
+    5|       | *
+    6|       | * @ai_model        claude-sonnet-5-5
+    7|       | * @ai_date         2026-11-27
+    8|       | * @requested_by    DongJoonHan
+    9|       | * @human_reviewed  no
+   10|       | * @reviewed_by     -
+   11|       | * @reviewed_date   -
+   12|       | */
+   13|       |#include "ecl/status_eval.h"
+   14|       |
+   15|       |#include <stddef.h>
+   16|       |
+   17|       |static int is_true(const ecl_val_int_t* field)
+   18|      4|{
+   19|      4|    return (field->valid != 0) && (field->value == 1);
+  ------------------
+  |  Branch (19:12): [True: 4, False: 0]
+  |  Branch (19:35): [True: 2, False: 2]
+  ------------------
+  |---> MC/DC Decision Region (19:12) to (19:54)
+  |
+  |  Number of Conditions: 2
+  |     Condition C1 --> (19:12)
+  |     Condition C2 --> (19:35)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2    Result
+  |  1 { T,  F  = F      }
+  |  2 { T,  T  = T      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: covered: (1,2)
+  |  MC/DC Coverage for Decision: 50.00%
+  |
+  ------------------
+   20|      4|}
+   21|       |
+   22|       |static unsigned invalid_warning(const ecl_validated_t* in)
+   23|      2|{
+   24|      2|    unsigned warning = 0U;
+   25|       |
+   26|      2|    if (in->all_valid == 0)
+  ------------------
+  |  Branch (26:9): [True: 0, False: 2]
+  ------------------
+   27|      0|    {
+   28|      0|        warning = (in->stale != 0) ? ECL_WARN_INPUT_STALE : ECL_WARN_INPUT_INVALID;
+  ------------------
+  |  Branch (28:19): [True: 0, False: 0]
+  ------------------
+   29|      0|    }
+   30|       |
+   31|      2|    return warning;
+   32|      2|}
+   33|       |
+   34|       |static ecl_state_t pick_state(const ecl_validated_t* in)
+   35|      2|{
+   36|      2|    ecl_state_t state = ECL_STATE_ACTIVE;
+   37|       |
+   38|      2|    if (is_true(&in->sensor_fault))
+  ------------------
+  |  Branch (38:9): [True: 1, False: 1]
+  ------------------
+   39|      1|    {
+   40|      1|        state = ECL_STATE_FAULT;
+   41|      1|    }
+   42|      1|    else if (in->all_valid == 0)
+  ------------------
+  |  Branch (42:14): [True: 0, False: 1]
+  ------------------
+   43|      0|    {
+   44|      0|        state = ECL_STATE_DEGRADED;
+   45|      0|    }
+   46|      1|    else if (in->ignition_on.value == 0)
+  ------------------
+  |  Branch (46:14): [True: 0, False: 1]
+  ------------------
+   47|      0|    {
+   48|       |        /* all_valid 이면 ignition_on 은 유효하므로 값만 확인한다. */
+   49|      0|        state = ECL_STATE_OFF;
+   50|      0|    }
+   51|      1|    else
+   52|      1|    {
+   53|      1|        state = ECL_STATE_ACTIVE;
+   54|      1|    }
+   55|       |
+   56|      2|    return state;
+   57|      2|}
+   58|       |
+   59|       |ecl_status_t ecl_status_evaluate(const ecl_validated_t* in, ecl_status_result_t* out)
+   60|      2|{
+   61|      2|    ecl_status_t result = ECL_OK;
+   62|       |
+   63|      2|    if ((in == NULL) || (out == NULL))
+  ------------------
+  |  Branch (63:9): [True: 0, False: 2]
+  |  Branch (63:25): [True: 0, False: 2]
+  ------------------
+  |---> MC/DC Decision Region (63:9) to (63:38)
+  |
+  |  Number of Conditions: 2
+  |     Condition C1 --> (63:9)
+  |     Condition C2 --> (63:25)
+  |
+  |  MC/DC Test Vectors:
+  |
+  |  Executed:
+  |
+  |     C1, C2    Result
+  |  1 { F,  F  = F      }
+  |
+  |  C1-Pair: not covered
+  |  C2-Pair: not covered
+  |  MC/DC Coverage for Decision: 0.00%
+  |
+  ------------------
+   64|      0|    {
+   65|      0|        result = ECL_ERR_NULL_ARG;
+   66|      0|    }
+   67|      2|    else
+   68|      2|    {
+   69|      2|        out->state = pick_state(in);
+   70|      2|        out->warnings = invalid_warning(in);
+   71|      2|        if (is_true(&in->sensor_fault))
+  ------------------
+  |  Branch (71:13): [True: 1, False: 1]
+  ------------------
+   72|      1|        {
+   73|      1|            out->warnings |= ECL_WARN_SENSOR_FAULT;
+   74|      1|        }
+   75|      2|    }
+   76|       |
+   77|      2|    return result;
+   78|      2|}
+

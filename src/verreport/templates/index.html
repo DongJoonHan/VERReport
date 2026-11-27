@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block content %}
+<div class="page-head">
+  <h1>검증 결과 대시보드</h1>
+  {{ ui.verdict(gate.verdict, lg=true) }}
+</div>
+
+<section class="card" aria-labelledby="gate-h">
+  <div class="card-head"><h2 id="gate-h">게이트 판정</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>판정</th><th>상세</th></tr></thead>
+      <tbody>
+        {% set links = {Tool.GTEST: "tests.html", Tool.COVERAGE: "coverage.html", Tool.CPPCHECK: "cppcheck.html", Tool.LIZARD: "lizard.html"} %}
+        {% for c in gate.checks %}
+        <tr>
+          <td><a href="{{ links[c.tool] }}">{{ c.label }}</a></td>
+          <td>{{ ui.verdict(c.verdict) }}</td>
+          <td class="muted">{{ c.detail }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="cards" style="margin-top:16px">
+
+  {# ------------------------------------------------ Google Test #}
+  <section class="card" aria-labelledby="gt-h">
+    <div class="card-head"><h2 id="gt-h">Google Test</h2>{{ ui.verdict(tool_verdict(Tool.GTEST)) }}</div>
+    {% set t = report.tests %}
+    {% if t %}
+    <div class="tiles">
+      {{ ui.tile("전체", t.totals.total, "건") }}
+      {{ ui.tile("통과", t.totals.passed, "건", "good" if t.totals.passed == t.totals.total and t.totals.total) }}
+      {{ ui.tile("실패·오류", t.totals.failed + t.totals.error, "건", "bad" if t.totals.failed + t.totals.error) }}
+      {{ ui.tile("스킵", t.totals.skipped, "건") }}
+      {{ ui.tile("성공률", "%.1f"|format(t.totals.pass_rate) if t.totals.pass_rate is not none else "–", "%" if t.totals.pass_rate is not none) }}
+    </div>
+    {{ ui.chart("tests", charts.tests, short=true) }}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>단계</th><th class="num">전체</th><th class="num">통과</th><th class="num">실패</th><th class="num">오류</th><th class="num">스킵</th><th class="num">성공률</th></tr></thead>
+        <tbody>
+          {% for s in t.suites %}
+          <tr>
+            <td>{{ s.name|suite_label }}</td>
+            <td class="num">{{ s.values.total }}</td>
+            <td class="num">{{ s.values.passed }}</td>
+            <td class="num{{ ' bad' if s.values.failed }}">{{ s.values.failed }}</td>
+            <td class="num{{ ' bad' if s.values.error }}">{{ s.values.error }}</td>
+            <td class="num">{{ s.values.skipped }}</td>
+            <td class="num">{{ "%.1f%%"|format(s.values.pass_rate) if s.values.pass_rate is not none else "–" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}{{ ui.no_data("Google Test") }}{% endif %}
+    <div class="card-foot"><a class="btn" href="tests.html">상세 결과 보기 →</a></div>
+  </section>
+
+  {# ------------------------------------------------ 커버리지 #}
+  <section class="card" aria-labelledby="cov-h">
+    <div class="card-head"><h2 id="cov-h">LLVM 커버리지</h2>{{ ui.verdict(tool_verdict(Tool.COVERAGE)) }}</div>
+    {% if report.coverage %}
+    {% set cov_checks = gate.for_tool(Tool.COVERAGE) %}
+    {% if cov_checks %}
+    <div class="tiles">
+      {% for c in cov_checks %}
+      {% set head = c.detail.split(" ")[0] %}
+      {% set val = head if head.endswith("%") else ("–" if c.verdict == Verdict.NO_DATA else "해당 없음") %}
+      {{ ui.tile(c.label, val, "", "bad" if c.verdict == Verdict.FAIL else ("good" if c.verdict == Verdict.PASS else "")) }}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {{ ui.chart("coverage", charts.coverage) }}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>단계</th>{% for m in ["lines", "functions", "branches", "mcdc"] %}<th class="num">{{ m|metric_label }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for v in report.coverage %}
+          <tr>
+            <td>{{ v.suite|suite_label }}</td>
+            {% for m in ["lines", "functions", "branches", "mcdc"] %}{{ ui.meter(v.totals[m]) }}{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}{{ ui.no_data("커버리지") }}{% endif %}
+    <div class="card-foot"><a class="btn" href="coverage.html">상세 결과 보기 →</a></div>
+  </section>
+
+  {# ------------------------------------------------ Cppcheck #}
+  <section class="card" aria-labelledby="cpp-h">
+    <div class="card-head"><h2 id="cpp-h">Cppcheck</h2>{{ ui.verdict(tool_verdict(Tool.CPPCHECK)) }}</div>
+    {% set c = report.cppcheck %}
+    {% if c %}
+    <div class="tiles">
+      {{ ui.tile("전체 지적", c.total, "건", "bad" if c.total else "good") }}
+      {% for sev in ["error", "warning", "style", "performance", "portability"] %}
+      {{ ui.tile(sev, c.by_severity.get(sev, 0), "건", "bad" if sev == "error" and c.by_severity.get(sev, 0)) }}
+      {% endfor %}
+    </div>
+    {% if c.total %}
+    {{ ui.chart("cppcheck", charts.cppcheck, short=true) }}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>규칙</th><th>심각도</th><th class="num">건수</th></tr></thead>
+        <tbody>
+          {% for rule, sev, n in c.by_rule[:5] %}
+          <tr><td class="mono">{{ rule }}</td><td>{{ ui.sev(sev) }}</td><td class="num">{{ n }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if c.by_rule|length > 5 %}<p class="muted small">외 {{ c.by_rule|length - 5 }}개 규칙</p>{% endif %}
+    </div>
+    {% else %}
+    <div class="empty good">✓ 지적 0건</div>
+    {% endif %}
+    {% else %}{{ ui.no_data("Cppcheck") }}{% endif %}
+    <div class="card-foot"><a class="btn" href="cppcheck.html">상세 결과 보기 →</a></div>
+  </section>
+
+  {# ------------------------------------------------ Lizard #}
+  <section class="card" aria-labelledby="liz-h">
+    <div class="card-head"><h2 id="liz-h">Lizard</h2>{{ ui.verdict(tool_verdict(Tool.LIZARD)) }}</div>
+    {% set L = report.lizard %}
+    {% if L %}
+    <div class="tiles">
+      {{ ui.tile("함수", L.function_count, "개") }}
+      {{ ui.tile("CCN > " ~ L.max_ccn, L.ccn_violations, "건", "bad" if L.ccn_violations else "good") }}
+      {{ ui.tile("길이 > " ~ L.max_length, L.length_violations if L.length_judged else "–", "건" if L.length_judged, "bad" if L.length_violations else ("good" if L.length_judged else "")) }}
+      {{ ui.tile("최대 CCN", L.worst_ccn if L.worst_ccn is not none else "–") }}
+      {{ ui.tile("최대 길이", L.worst_length if L.worst_length is not none else "–", "라인" if L.worst_length is not none) }}
+    </div>
+    {{ ui.chart("lizard", charts.lizard) }}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>모듈</th><th class="num">함수</th><th class="num">위반</th><th class="num">최대 CCN</th><th class="num">최대 길이</th></tr></thead>
+        <tbody>
+          {% for m in L.modules %}
+          <tr>
+            <td>{{ m.name }}</td>
+            <td class="num">{{ m.values.functions }}</td>
+            <td class="num{{ ' bad' if m.values.violations }}">{{ m.values.violations }}</td>
+            <td class="num{{ ' bad' if m.values.max_ccn is not none and m.values.max_ccn > L.max_ccn }}">{{ m.values.max_ccn if m.values.max_ccn is not none else "–" }}</td>
+            <td class="num{{ ' bad' if m.values.max_length is not none and m.values.max_length > L.max_length }}">{{ m.values.max_length if m.values.max_length is not none else "–" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}{{ ui.no_data("Lizard") }}{% endif %}
+    <div class="card-foot"><a class="btn" href="lizard.html">상세 결과 보기 →</a></div>
+  </section>
+
+</div>
+{% endblock %}

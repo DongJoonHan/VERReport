@@ -1,0 +1,46 @@
+{% import "_macros.html" as ui %}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="VERReport {{ version }}">
+<title>{{ title }} · {{ build.project or "검증 결과" }}</title>
+<link rel="stylesheet" href="assets/verreport.css">
+<script>try{var t=localStorage.getItem("verreport-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <a href="index.html">{{ build.project or "검증 결과" }}</a>
+      {{ ui.verdict(gate.verdict) }}
+    </div>
+    <nav class="pages" aria-label="페이지">
+      {% for filename, label, _tool in pages %}
+      <a href="{{ filename }}"{% if filename == page %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <button type="button" class="theme-btn" id="theme-toggle">테마: 자동</button>
+  </div>
+</header>
+<main>
+  <section class="buildinfo" aria-label="빌드 정보">
+    <span>빌드 날짜/시간<b>{{ build.build_time|dt }}</b>{% if build.build_time_source %} <span class="small">({{ {"cli": "지정값", "junit": "시험 시작 시각", "mtime": "리포트 파일 시각"}.get(build.build_time_source, build.build_time_source) }})</span>{% endif %}</span>
+    {% if build.commit %}<span>커밋<b class="mono">{{ build.commit[:12] }}</b></span>{% endif %}
+    {% if build.build_id %}<span>빌드<b>{{ build.build_id }}</b></span>{% endif %}
+    <span>보고서 생성<b>{{ generated_at }}</b></span>
+  </section>
+  {% if report.problems %}
+  <div class="alert" role="status">
+    <strong>확인이 필요한 리포트가 있습니다</strong>
+    <ul>{% for p in report.problems %}<li>{{ p }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">VERReport {{ version }} · 차트: Chart.js (MIT)</footer>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/verreport.js"></script>
+</body>
+</html>

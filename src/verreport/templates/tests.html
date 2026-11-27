@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block content %}
+<div class="page-head"><h1>Google Test 상세 결과</h1>{{ ui.verdict(tool_verdict(Tool.GTEST), lg=true) }}</div>
+{% set t = report.tests %}
+{% if not t %}{{ ui.no_data("Google Test") }}{% else %}
+<div class="stack">
+  <section class="card">
+    <div class="tiles">
+      {{ ui.tile("전체", t.totals.total, "건") }}
+      {{ ui.tile("통과", t.totals.passed, "건") }}
+      {{ ui.tile("실패", t.totals.failed, "건", "bad" if t.totals.failed) }}
+      {{ ui.tile("오류", t.totals.error, "건", "bad" if t.totals.error) }}
+      {{ ui.tile("스킵·비활성", t.totals.skipped, "건") }}
+      {{ ui.tile("성공률", "%.1f"|format(t.totals.pass_rate) if t.totals.pass_rate is not none else "–", "%" if t.totals.pass_rate is not none) }}
+      {{ ui.tile("실행 시간", "%.3f"|format(t.time_s), "s") }}
+    </div>
+  </section>
+
+  {% if t.not_passed %}
+  <section class="card" aria-labelledby="np-h">
+    <div class="card-head"><h2 id="np-h">통과하지 못한 시험 ({{ t.not_passed|length }})</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>시험</th><th>단계</th><th>결과</th><th>위치</th><th>메시지</th></tr></thead>
+        <tbody>
+          {% for c in t.not_passed %}
+          <tr>
+            <td class="mono">{{ c.full_name }}</td>
+            <td>{{ c.suite|suite_label }}</td>
+            <td>{{ ui.status(c.status) }}</td>
+            <td class="mono small">{{ c.file }}{% if c.line %}:{{ c.line }}{% endif %}</td>
+            <td class="wrap">{% if c.message %}<details class="msg"><summary>{{ c.message|message_summary }}</summary><pre>{{ c.message }}</pre></details>{% else %}<span class="muted">{{ "비활성(DISABLED_)" if c.name.startswith("DISABLED_") else "–" }}</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="card" aria-labelledby="tree-h">
+    <div class="card-head"><h2 id="tree-h">단계 → 테스트 그룹 → 케이스</h2></div>
+    {{ ui.controls("tests-tree", [("status", "결과", [("passed", "통과"), ("failed", "실패"), ("error", "오류"), ("skipped", "스킵·비활성")])]) }}
+    <div class="table-wrap">
+      <table class="tree" id="tests-tree" data-expand="1">
+        <thead><tr>
+          <th data-sort="asc">이름</th><th>결과</th>
+          <th class="num" data-sort>전체</th><th class="num" data-sort>통과</th><th class="num" data-sort>실패</th>
+          <th class="num" data-sort>오류</th><th class="num" data-sort>스킵</th><th class="num" data-sort>시간(s)</th><th>위치</th>
+        </tr></thead>
+        <tbody>
+          {% for s in t.suites %}
+          {% set sid = "s" ~ loop.index %}
+          <tr class="lvl-0" data-id="{{ sid }}" data-level="0" data-search="{{ s.name }} {{ s.name|suite_label }}">
+            {% call ui.name_cell(true) %}{{ s.name|suite_label }}{% endcall %}
+            <td>{{ ui.verdict(Verdict.FAIL if s.values.failed + s.values.error else (Verdict.PASS if not s.values.skipped else none)) if s.values.total else "" }}</td>
+            <td class="num" data-v="{{ s.values.total }}">{{ s.values.total }}</td>
+            <td class="num" data-v="{{ s.values.passed }}">{{ s.values.passed }}</td>
+            <td class="num{{ ' bad' if s.values.failed }}" data-v="{{ s.values.failed }}">{{ s.values.failed }}</td>
+            <td class="num{{ ' bad' if s.values.error }}" data-v="{{ s.values.error }}">{{ s.values.error }}</td>
+            <td class="num" data-v="{{ s.values.skipped }}">{{ s.values.skipped }}</td>
+            <td class="num" data-v="{{ s.values.time_s }}">{{ "%.3f"|format(s.values.time_s) }}</td>
+            <td></td>
+          </tr>
+          {% for fx in s.children %}
+          {% set fid = sid ~ "-f" ~ loop.index %}
+          <tr class="lvl-1" data-id="{{ fid }}" data-parent="{{ sid }}" data-level="1" data-search="{{ fx.name }}">
+            {% call ui.name_cell(true) %}<span class="mono">{{ fx.name }}</span>{% endcall %}
+            <td></td>
+            <td class="num" data-v="{{ fx.values.total }}">{{ fx.values.total }}</td>
+            <td class="num" data-v="{{ fx.values.passed }}">{{ fx.values.passed }}</td>
+            <td class="num{{ ' bad' if fx.values.failed }}" data-v="{{ fx.values.failed }}">{{ fx.values.failed }}</td>
+            <td class="num{{ ' bad' if fx.values.error }}" data-v="{{ fx.values.error }}">{{ fx.values.error }}</td>
+            <td class="num" data-v="{{ fx.values.skipped }}">{{ fx.values.skipped }}</td>
+            <td class="num" data-v="{{ fx.values.time_s }}">{{ "%.3f"|format(fx.values.time_s) }}</td>
+            <td></td>
+          </tr>
+          {% for c in fx.items %}
+          <tr class="lvl-2" data-id="{{ fid }}-c{{ loop.index }}" data-parent="{{ fid }}" data-level="2" data-status="{{ c.status.value }}" data-search="{{ c.name }} {{ c.file }}">
+            {% call ui.name_cell(false) %}<span class="mono">{{ c.name }}</span>{% if c.message %}<details class="msg"><summary>{{ c.message|message_summary(60) }}</summary><pre>{{ c.message }}</pre></details>{% endif %}{% endcall %}
+            <td>{{ ui.status(c.status) }}</td>
+            <td></td><td></td><td></td><td></td><td></td>
+            <td class="num" data-v="{{ c.time_s }}">{{ "%.3f"|format(c.time_s) }}</td>
+            <td class="mono small">{{ c.file }}{% if c.line %}:{{ c.line }}{% endif %}</td>
+          </tr>
+          {% endfor %}
+          {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ ui.none_row("tests-tree") }}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+# VERReport 설정 예시. verreport.toml로 복사해 리포트 디렉터리나 실행 위치에 두거나 --config로 지정한다.
+# 모든 항목은 선택이며, 생략하면 아래 주석의 기본값(ClaudeClang CLAUDE.md 2절)을 쓴다.
+
+project = "ClaudeClang"
+
+# 리포트 경로에서 떼어 낼 접두어 (Docker 작업 경로 등). 기본: ["/workspace/"]
+strip_prefixes = ["/workspace/"]
+
+[gate]
+allow_skipped_tests = false   # 스킵·비활성 시험을 미달로 볼지 (기본 false = 미달)
+max_cppcheck = 0              # 허용 Cppcheck 지적 수
+max_lizard = 0                # 허용 Lizard 위반 수
+max_ccn = 10                  # 순환복잡도 기준 (초과 시 위반)
+max_length = 80               # 함수 길이(라인) 기준 (초과 시 위반)
+
+# 단계별 커버리지 기준(%). 지표: lines, functions, branches, mcdc, regions
+# 이 표를 쓰면 기본값을 통째로 대체한다. 빈 표([gate.coverage]만)면 커버리지 게이트 없음.
+[gate.coverage]
+unit = { mcdc = 100 }
+integration = { functions = 100 }
+
+# 모듈 분류 규칙 (fnmatch 패턴, 위에서부터 적용). 맞는 규칙이 없으면 기본 규칙:
+#   src/<m>/…, include/<m>/… → <m>,  test/… → test,  그 밖 → 첫 디렉터리
+# [[modules]]
+# pattern = "src/ecl/rule_*"
+# name = "rules"

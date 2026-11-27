@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block content %}
+<div class="page-head"><h1>Cppcheck 상세 결과</h1>{{ ui.verdict(tool_verdict(Tool.CPPCHECK), lg=true) }}</div>
+{% set c = report.cppcheck %}
+{% if not c %}{{ ui.no_data("Cppcheck") }}{% else %}
+<div class="stack">
+  <section class="card">
+    <div class="tiles">
+      {{ ui.tile("전체 지적", c.total, "건", "bad" if c.total else "good") }}
+      {% for sev, n in c.by_severity.items() %}{{ ui.tile(sev, n, "건", "bad" if sev == "error") }}{% endfor %}
+    </div>
+  </section>
+
+  {% if not c.total %}
+  <div class="empty good">✓ 지적 0건 — 검사한 모든 파일에서 Cppcheck 지적이 없습니다.</div>
+  {% else %}
+  <div class="cards">
+    <section class="card">
+      <div class="card-head"><h2>심각도별</h2></div>
+      {{ ui.chart("cppcheck", charts.cppcheck, short=true) }}
+      <div class="table-wrap"><table>
+        <thead><tr><th>심각도</th><th class="num">건수</th></tr></thead>
+        <tbody>{% for sev, n in c.by_severity.items() %}<tr><td>{{ ui.sev(sev) }}</td><td class="num">{{ n }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>규칙별</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>규칙</th><th>심각도</th><th class="num">건수</th></tr></thead>
+        <tbody>{% for rule, sev, n in c.by_rule %}<tr><td class="mono">{{ rule }}</td><td>{{ ui.sev(sev) }}</td><td class="num">{{ n }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>모듈 → 파일 → 지적</h2></div>
+    {{ ui.controls("cpp-tree", [("severity", "심각도", c.by_severity.keys()|list)]) }}
+    <div class="table-wrap">
+      <table class="tree" id="cpp-tree" data-expand="2">
+        <thead><tr><th data-sort="asc">이름</th><th class="num" data-sort>라인</th><th data-sort>심각도</th><th data-sort>규칙</th><th>메시지</th></tr></thead>
+        <tbody>
+          {% for mod in c.modules %}
+          {% set mid = "m" ~ loop.index %}
+          <tr class="lvl-0" data-id="{{ mid }}" data-level="0" data-search="{{ mod.name }}">
+            {% call ui.name_cell(true) %}{{ mod.name }} <span class="muted small">{{ mod.values.count }}건</span>{% endcall %}
+            <td></td><td colspan="3" class="muted small">{% for s, n in mod.values.by_severity.items() %}{{ s }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</td>
+          </tr>
+          {% for f in mod.children %}
+          {% set fid = mid ~ "-f" ~ loop.index %}
+          <tr class="lvl-1" data-id="{{ fid }}" data-parent="{{ mid }}" data-level="1" data-search="{{ f.name }}">
+            {% call ui.name_cell(true) %}<span class="mono">{{ f.name }}</span> <span class="muted small">{{ f.values.count }}건</span>{% endcall %}
+            <td></td><td colspan="3" class="muted small">{% for s, n in f.values.by_severity.items() %}{{ s }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</td>
+          </tr>
+          {% for e in f.items %}
+          <tr class="lvl-2" data-id="{{ fid }}-e{{ loop.index }}" data-parent="{{ fid }}" data-level="2" data-severity="{{ e.severity }}" data-search="{{ e.rule_id }} {{ e.message }}">
+            {% call ui.name_cell(false) %}<span class="mono small">{{ f.name.rsplit("/", 1)[-1] }}{% if e.line %}:{{ e.line }}{% endif %}</span>{% endcall %}
+            <td class="num" data-v="{{ e.line if e.line is not none else '' }}">{{ e.line if e.line is not none else "–" }}</td>
+            <td data-v="{{ e.severity }}">{{ ui.sev(e.severity) }}</td>
+            <td class="mono" data-v="{{ e.rule_id }}">{{ e.rule_id }}</td>
+            <td class="wrap">{{ e.message }}</td>
+          </tr>
+          {% endfor %}
+          {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ ui.none_row("cpp-tree") }}
+  </section>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block content %}
+<div class="page-head"><h1>Lizard 상세 결과</h1>{{ ui.verdict(tool_verdict(Tool.LIZARD), lg=true) }}</div>
+{% set L = report.lizard %}
+{% if not L %}{{ ui.no_data("Lizard") }}{% else %}
+<div class="stack">
+  <section class="card">
+    <p class="muted small" style="margin:0 0 10px">기준: 순환복잡도(CCN) ≤ {{ L.max_ccn }}, 함수 길이 ≤ {{ L.max_length }}라인. 초과하면 위반입니다.</p>
+    <div class="tiles">
+      {{ ui.tile("함수", L.function_count, "개") }}
+      {{ ui.tile("위반 함수", L.violating_functions, "개", "bad" if L.violating_functions else "good") }}
+      {{ ui.tile("CCN > " ~ L.max_ccn, L.ccn_violations, "건", "bad" if L.ccn_violations) }}
+      {{ ui.tile("길이 > " ~ L.max_length, L.length_violations if L.length_judged else "–", "건" if L.length_judged, "bad" if L.length_violations) }}
+      {{ ui.tile("최대 CCN", L.worst_ccn if L.worst_ccn is not none else "–") }}
+      {{ ui.tile("최대 길이", L.worst_length if L.worst_length is not none else "–", "라인" if L.worst_length is not none) }}
+    </div>
+    {% if not L.length_judged and L.function_count %}
+    <div class="alert">lizard.csv가 없어 함수 길이를 알 수 없습니다. 길이 기준은 판정하지 않았습니다.</div>
+    {% endif %}
+  </section>
+
+  <div class="cards">
+    <section class="card">
+      <div class="card-head"><h2>CCN 분포</h2></div>
+      {{ ui.chart("lizard", charts.lizard) }}
+      <p class="muted small"><span class="swatch" style="background:var(--status-critical)"></span>기준 초과 구간 · <span class="swatch" style="background:var(--series-1)"></span>기준 이내</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>위반 함수 ({{ L.violating_functions }})</h2></div>
+      {% if L.findings %}
+      <div class="table-wrap"><table>
+        <thead><tr><th>함수</th><th>위치</th><th>위반</th></tr></thead>
+        <tbody>
+          {% for f in L.findings %}
+          <tr><td class="mono">{{ f.function }}</td><td class="mono small">{{ f.file }}{% if f.line %}:{{ f.line }}{% endif %}</td><td>{{ f.message }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+      {% else %}
+      <div class="empty good">✓ 위반 함수 없음</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>모듈 → 파일 → 함수</h2></div>
+    {{ ui.controls("liz-tree", [("viol", "보기", [("viol", "위반 함수만"), ("ccn", "CCN 초과"), ("length", "길이 초과")])]) }}
+    <div class="table-wrap">
+      <table class="tree" id="liz-tree" data-expand="1">
+        <thead><tr>
+          <th data-sort="asc">이름</th><th class="num" data-sort>CCN</th><th class="num" data-sort>NLOC</th>
+          <th class="num" data-sort>길이</th><th class="num" data-sort>위반</th><th>커버리지(실행 횟수)</th>
+        </tr></thead>
+        <tbody>
+          {% for mod in L.modules %}
+          {% set mid = "m" ~ loop.index %}
+          <tr class="lvl-0" data-id="{{ mid }}" data-level="0" data-search="{{ mod.name }}">
+            {% call ui.name_cell(true) %}{{ mod.name }} <span class="muted small">함수 {{ mod.values.functions }}개</span>{% endcall %}
+            <td class="num" data-v="{{ mod.values.max_ccn if mod.values.max_ccn is not none else '' }}"><span class="muted small">최대</span> {{ mod.values.max_ccn if mod.values.max_ccn is not none else "–" }}</td>
+            <td></td>
+            <td class="num" data-v="{{ mod.values.max_length if mod.values.max_length is not none else '' }}"><span class="muted small">최대</span> {{ mod.values.max_length if mod.values.max_length is not none else "–" }}</td>
+            <td class="num{{ ' bad' if mod.values.violations }}" data-v="{{ mod.values.violations }}">{{ mod.values.violations }}</td>
+            <td></td>
+          </tr>
+          {% for f in mod.children %}
+          {% set fid = mid ~ "-f" ~ loop.index %}
+          <tr class="lvl-1" data-id="{{ fid }}" data-parent="{{ mid }}" data-level="1" data-search="{{ f.name }}">
+            {% call ui.name_cell(true) %}<span class="mono">{{ f.name }}</span> <span class="muted small">{{ f.values.functions }}개</span>{% endcall %}
+            <td class="num" data-v="{{ f.values.max_ccn if f.values.max_ccn is not none else '' }}"><span class="muted small">최대</span> {{ f.values.max_ccn if f.values.max_ccn is not none else "–" }}</td>
+            <td></td>
+            <td class="num" data-v="{{ f.values.max_length if f.values.max_length is not none else '' }}"><span class="muted small">최대</span> {{ f.values.max_length if f.values.max_length is not none else "–" }}</td>
+            <td class="num{{ ' bad' if f.values.violations }}" data-v="{{ f.values.violations }}">{{ f.values.violations }}</td>
+            <td></td>
+          </tr>
+          {% for fn in f.children %}
+          {% set v = fn.values %}
+          <tr class="lvl-2" data-id="{{ fid }}-n{{ loop.index }}" data-parent="{{ fid }}" data-level="2"
+              data-viol="{{ ('viol ' ~ v.violations|join(' ')) if v.violations else 'none' }}" data-search="{{ fn.name }}">
+            {% call ui.name_cell(false) %}<span class="mono">{{ fn.name }}</span>{% if v.line %} <span class="muted small">:{{ v.line }}</span>{% endif %}{% endcall %}
+            <td class="num{{ ' bad' if 'ccn' in v.violations }}" data-v="{{ v.ccn }}">{{ v.ccn }}</td>
+            <td class="num" data-v="{{ v.nloc }}">{{ v.nloc }}</td>
+            <td class="num{{ ' bad' if 'length' in v.violations }}" data-v="{{ v.length if v.length is not none else '' }}">{{ v.length if v.length is not none else "–" }}</td>
+            <td class="num" data-v="{{ v.violations|length }}">{% if v.violations %}<span class="badge fail">{{ v.messages|join(", ") }}</span>{% endif %}</td>
+            <td class="small">{% for suite, hits in v.coverage_hits.items() %}<span class="{{ 'muted' if hits else 'bad' }}">{{ suite|suite_label }} {{ hits }}</span>{% if not loop.last %} · {% endif %}{% else %}<span class="muted">–</span>{% endfor %}</td>
+          </tr>
+          {% endfor %}
+          {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ ui.none_row("liz-tree") }}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

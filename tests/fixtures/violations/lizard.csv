@@ -1,0 +1,6 @@
+9,3,40,3,10,"clamp@3-12@src/clamp/clamp.c","src/clamp/clamp.c","clamp","clamp( int v , int lo , int hi)",3,12
+40,14,300,2,45,"ctrl_step@5-49@src/ctrl/controller.c","src/ctrl/controller.c","ctrl_step","ctrl_step( ctrl_t * c , double dt)",5,49
+85,4,500,1,95,"ctrl_table@51-145@src/ctrl/controller.c","src/ctrl/controller.c","ctrl_table","ctrl_table( int idx)",51,145
+70,12,600,1,81,"ctrl_both@150-230@src/ctrl/controller.c","src/ctrl/controller.c","ctrl_both","ctrl_both( int idx)",150,230
+6,1,30,2,10,"TEST@10-19@test/unit/clamp_test.cpp","test/unit/clamp_test.cpp","TEST","TEST( ClampTest , ReturnsLowerBound)",10,19
+10,10,40,0,80,"edge@240-319@src/ctrl/controller.c","src/ctrl/controller.c","edge","edge( )",240,319

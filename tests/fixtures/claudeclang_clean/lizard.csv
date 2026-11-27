@@ -1,0 +1,156 @@
+4,3,40,3,4,"code_in_range@21-24@src/ecl/command_intake.c","src/ecl/command_intake.c","code_in_range","code_in_range( const ecl_raw_int_t * code , int lo , int hi)",21,24
+6,3,46,1,6,"command_is_valid@26-31@src/ecl/command_intake.c","src/ecl/command_intake.c","command_is_valid","command_is_valid( const ecl_raw_command_t * cmd)",26,31
+18,2,97,2,20,"take_first@33-52@src/ecl/command_intake.c","src/ecl/command_intake.c","take_first","take_first( const ecl_raw_command_t * cmd , double request_time_s)",33,52
+13,3,50,2,15,"mark_extra@54-68@src/ecl/command_intake.c","src/ecl/command_intake.c","mark_extra","mark_extra( ecl_command_result_t result , size_t count)",54,68
+19,5,92,4,21,"ecl_command_intake@70-90@src/ecl/command_intake.c","src/ecl/command_intake.c","ecl_command_intake","ecl_command_intake( const ecl_raw_command_t * cmds , size_t count , double request_time_s , ecl_command_result_t * out)",70,90
+17,2,71,1,19,"ecl_controller_init@22-40@src/ecl/controller.c","src/ecl/controller.c","ecl_controller_init","ecl_controller_init( ecl_controller_t * ctl)",22,40
+9,2,37,1,11,"request_time_of@43-53@src/ecl/controller.c","src/ecl/controller.c","request_time_of","request_time_of( const ecl_validated_t * validated)",43,53
+16,2,158,6,18,"run_stages@57-74@src/ecl/controller.c","src/ecl/controller.c","run_stages","run_stages( const ecl_controller_t * ctl , const ecl_raw_snapshot_t * raw , const ecl_raw_command_t * cmds , size_t count , double eval_time_s , ecl_cycle_result_t * staged)",57,74
+23,5,125,6,25,"ecl_controller_step@76-100@src/ecl/controller.c","src/ecl/controller.c","ecl_controller_step","ecl_controller_step( ecl_controller_t * ctl , const ecl_raw_snapshot_t * raw , const ecl_raw_command_t * cmds , size_t count , double eval_time_s , ecl_cycle_result_t * out)",76,100
+4,1,16,1,4,"is_finite_number@21-24@src/ecl/input_validation.c","src/ecl/input_validation.c","is_finite_number","is_finite_number( double value)",21,24
+5,4,47,3,5,"num_in_range@26-30@src/ecl/input_validation.c","src/ecl/input_validation.c","num_in_range","num_in_range( const ecl_raw_num_t * raw , double lo , double hi)",26,30
+4,3,40,3,4,"int_in_range@32-35@src/ecl/input_validation.c","src/ecl/input_validation.c","int_in_range","int_in_range( const ecl_raw_int_t * raw , int lo , int hi)",32,35
+10,2,54,3,12,"to_num@37-48@src/ecl/input_validation.c","src/ecl/input_validation.c","to_num","to_num( const ecl_raw_num_t * raw , double lo , double hi)",37,48
+10,3,54,1,12,"to_finite_num@50-61@src/ecl/input_validation.c","src/ecl/input_validation.c","to_finite_num","to_finite_num( const ecl_raw_num_t * raw)",50,61
+10,2,54,3,12,"to_int@63-74@src/ecl/input_validation.c","src/ecl/input_validation.c","to_int","to_int( const ecl_raw_int_t * raw , int lo , int hi)",63,74
+18,1,223,1,20,"validate_fields@76-95@src/ecl/input_validation.c","src/ecl/input_validation.c","validate_fields","validate_fields( const ecl_raw_snapshot_t * raw)",76,95
+7,1,88,1,7,"count_valid_fields@97-103@src/ecl/input_validation.c","src/ecl/input_validation.c","count_valid_fields","count_valid_fields( const ecl_validated_t * v)",97,103
+6,1,23,1,8,"invalidate_all@105-112@src/ecl/input_validation.c","src/ecl/input_validation.c","invalidate_all","invalidate_all( int stale)",105,112
+17,4,82,2,19,"apply_freshness@114-132@src/ecl/input_validation.c","src/ecl/input_validation.c","apply_freshness","apply_freshness( ecl_validated_t v , double eval_time_s)",114,132
+14,3,60,3,16,"ecl_input_validate@134-149@src/ecl/input_validation.c","src/ecl/input_validation.c","ecl_input_validate","ecl_input_validate( const ecl_raw_snapshot_t * raw , double eval_time_s , ecl_validated_t * out)",134,149
+14,3,82,3,16,"rule_sensor_fault@49-64@src/ecl/rule_engine.c","src/ecl/rule_engine.c","rule_sensor_fault","rule_sensor_fault( const ecl_validated_t * in , const ecl_decision_t * confirmed , rule_effect_t * effect)",49,64
+9,3,41,1,11,"hold_reason@70-80@src/ecl/rule_engine.c","src/ecl/rule_engine.c","hold_reason","hold_reason( const ecl_validated_t * in)",70,80
+12,3,69,3,14,"first_applicable_rule@82-95@src/ecl/rule_engine.c","src/ecl/rule_engine.c","first_applicable_rule","first_applicable_rule( const ecl_validated_t * in , const ecl_decision_t * confirmed , rule_effect_t * effect)",82,95
+6,1,39,2,7,"hold_decision@97-103@src/ecl/rule_engine.c","src/ecl/rule_engine.c","hold_decision","hold_decision( const ecl_validated_t * in , const ecl_decision_t * confirmed)",97,103
+26,6,148,4,28,"ecl_rule_decide@105-132@src/ecl/rule_engine.c","src/ecl/rule_engine.c","ecl_rule_decide","ecl_rule_decide( const ecl_validated_t * in , const ecl_command_result_t * cmd , const ecl_decision_t * confirmed , ecl_decision_t * out)",105,132
+4,2,26,1,4,"is_true@17-20@src/ecl/status_eval.c","src/ecl/status_eval.c","is_true","is_true( const ecl_val_int_t * field)",17,20
+9,3,41,1,11,"invalid_warning@22-32@src/ecl/status_eval.c","src/ecl/status_eval.c","invalid_warning","invalid_warning( const ecl_validated_t * in)",22,32
+21,4,72,1,24,"pick_state@34-57@src/ecl/status_eval.c","src/ecl/status_eval.c","pick_state","pick_state( const ecl_validated_t * in)",34,57
+18,4,80,2,20,"ecl_status_evaluate@59-78@src/ecl/status_eval.c","src/ecl/status_eval.c","ecl_status_evaluate","ecl_status_evaluate( const ecl_validated_t * in , ecl_status_result_t * out)",59,78
+16,2,138,2,16,"TEST@38-53@test/integration/ecl_controller_integration_test.cpp","test/integration/ecl_controller_integration_test.cpp","TEST","TEST( EclControllerIntegrationTest , ValidInputsFlowToActiveState)",38,53
+20,1,200,2,20,"TEST@71-90@test/integration/ecl_controller_integration_test.cpp","test/integration/ecl_controller_integration_test.cpp","TEST","TEST( EclControllerIntegrationTest , InvalidInputDegradesAndRecoversAutomatically)",71,90
+11,1,89,2,11,"TEST@108-118@test/integration/ecl_controller_integration_test.cpp","test/integration/ecl_controller_integration_test.cpp","TEST","TEST( EclControllerIntegrationTest , StaleInputDegradesWithStaleWarning)",108,118
+14,1,116,2,14,"TEST@136-149@test/integration/ecl_controller_integration_test.cpp","test/integration/ecl_controller_integration_test.cpp","TEST","TEST( EclControllerIntegrationTest , SensorFaultFlowsToFaultStateAndHold)",136,149
+11,1,86,2,11,"TEST@167-177@test/integration/ecl_controller_integration_test.cpp","test/integration/ecl_controller_integration_test.cpp","TEST","TEST( EclControllerIntegrationTest , IgnitionOffFlowsToOffState)",167,177
+16,1,173,2,16,"TEST@195-210@test/integration/ecl_controller_integration_test.cpp","test/integration/ecl_controller_integration_test.cpp","TEST","TEST( EclControllerIntegrationTest , CommandRejectionsReachThePublishedDecision)",195,210
+38,2,338,2,38,"TEST@228-265@test/integration/ecl_controller_integration_test.cpp","test/integration/ecl_controller_integration_test.cpp","TEST","TEST( EclControllerIntegrationTest , SameInputSequenceGivesSameResults)",228,265
+4,1,15,1,4,"Num@18-21@test/support/ecl_test_support.hpp","test/support/ecl_test_support.hpp","Num","Num( double value)",18,21
+4,1,15,1,4,"Int@23-26@test/support/ecl_test_support.hpp","test/support/ecl_test_support.hpp","Int","Int( int value)",23,26
+4,1,13,0,4,"MissingNum@28-31@test/support/ecl_test_support.hpp","test/support/ecl_test_support.hpp","MissingNum","MissingNum()",28,31
+4,1,13,0,4,"MissingInt@33-36@test/support/ecl_test_support.hpp","test/support/ecl_test_support.hpp","MissingInt","MissingInt()",33,36
+18,1,130,0,18,"ValidRaw@39-56@test/support/ecl_test_support.hpp","test/support/ecl_test_support.hpp","ValidRaw","ValidRaw()",39,56
+8,1,40,0,8,"ValidCommand@59-66@test/support/ecl_test_support.hpp","test/support/ecl_test_support.hpp","ValidCommand","ValidCommand()",59,66
+8,1,48,3,8,"Cmd@69-76@test/support/ecl_test_support.hpp","test/support/ecl_test_support.hpp","Cmd","Cmd( int side , int action , int source)",69,76
+25,1,158,0,25,"ValidValidated@79-103@test/support/ecl_test_support.hpp","test/support/ecl_test_support.hpp","ValidValidated","ValidValidated()",79,103
+17,1,131,2,17,"TEST@38-54@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_001)",38,54
+14,1,96,2,14,"TEST@72-85@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_002)",72,85
+14,1,96,2,14,"TEST@103-116@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_003)",103,116
+18,1,141,2,18,"TEST@134-151@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_004)",134,151
+18,1,140,2,18,"TEST@169-186@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_005)",169,186
+18,1,139,2,18,"TEST@204-221@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_006)",204,221
+18,1,143,2,18,"TEST@239-256@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_007)",239,256
+13,1,87,2,13,"TEST@274-286@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_008)",274,286
+13,1,87,2,13,"TEST@304-316@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_009)",304,316
+18,1,140,2,18,"TEST@334-351@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_010)",334,351
+18,1,139,2,18,"TEST@369-386@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_011)",369,386
+18,1,139,2,18,"TEST@404-421@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_012)",404,421
+18,1,143,2,18,"TEST@439-456@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_013)",439,456
+13,1,87,2,13,"TEST@474-486@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_014)",474,486
+18,1,140,2,18,"TEST@504-521@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_015)",504,521
+18,1,139,2,18,"TEST@539-556@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_016)",539,556
+18,1,140,2,18,"TEST@574-591@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_017)",574,591
+18,1,139,2,18,"TEST@609-626@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_018)",609,626
+18,1,140,2,18,"TEST@644-661@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_019)",644,661
+18,1,139,2,18,"TEST@679-696@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_020)",679,696
+18,1,140,2,18,"TEST@714-731@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_021)",714,731
+18,1,139,2,18,"TEST@749-766@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_022)",749,766
+18,1,140,2,18,"TEST@784-801@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_023)",784,801
+18,1,139,2,18,"TEST@819-836@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_024)",819,836
+18,1,140,2,18,"TEST@854-871@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_025)",854,871
+18,1,139,2,18,"TEST@889-906@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_026)",889,906
+18,1,140,2,18,"TEST@924-941@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_027)",924,941
+18,1,139,2,18,"TEST@959-976@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_028)",959,976
+18,1,140,2,18,"TEST@994-1011@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_029)",994,1011
+18,1,139,2,18,"TEST@1029-1046@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_030)",1029,1046
+18,1,140,2,18,"TEST@1064-1081@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_031)",1064,1081
+18,1,139,2,18,"TEST@1099-1116@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_032)",1099,1116
+18,1,140,2,18,"TEST@1134-1151@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_033)",1134,1151
+18,1,139,2,18,"TEST@1169-1186@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_034)",1169,1186
+15,1,138,2,15,"TEST@1204-1218@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_035)",1204,1218
+15,1,137,2,15,"TEST@1236-1250@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_036)",1236,1250
+15,1,138,2,15,"TEST@1268-1282@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_037)",1268,1282
+15,1,137,2,15,"TEST@1300-1314@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_038)",1300,1314
+15,1,138,2,15,"TEST@1332-1346@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_039)",1332,1346
+15,1,137,2,15,"TEST@1364-1378@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_040)",1364,1378
+13,1,107,2,13,"TEST@1396-1408@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_041)",1396,1408
+18,1,140,2,18,"TEST@1426-1443@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_043)",1426,1443
+18,1,140,2,18,"TEST@1461-1478@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_044)",1461,1478
+18,1,140,2,18,"TEST@1496-1513@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_045)",1496,1513
+16,1,120,2,16,"TEST@1531-1546@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_046)",1531,1546
+13,1,88,2,13,"TEST@1564-1576@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_047)",1564,1576
+20,1,147,2,20,"TEST@1594-1613@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_048)",1594,1613
+32,1,252,2,32,"TEST@1631-1662@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_049)",1631,1662
+13,1,92,2,13,"TEST@1680-1692@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_050)",1680,1692
+18,4,144,2,18,"TEST@1710-1727@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_F_051)",1710,1727
+26,7,178,2,26,"TEST@1745-1770@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_NF_001)",1745,1770
+16,2,145,2,16,"TEST@1788-1803@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_NF_002)",1788,1803
+12,1,109,2,12,"TEST@1821-1832@test/system/ecl_system_test.cpp","test/system/ecl_system_test.cpp","TEST","TEST( EclSystemTest , ST_NF_004)",1821,1832
+8,1,55,2,8,"TEST@39-46@test/tdd/ecl_core_tdd_test.cpp","test/tdd/ecl_core_tdd_test.cpp","TEST","TEST( EclCoreTddTest , ValidSnapshotIsAllValid)",39,46
+9,1,65,2,9,"TEST@64-72@test/tdd/ecl_core_tdd_test.cpp","test/tdd/ecl_core_tdd_test.cpp","TEST","TEST( EclCoreTddTest , SpeedAboveMaximumIsInvalid)",64,72
+8,1,55,2,8,"TEST@90-97@test/tdd/ecl_core_tdd_test.cpp","test/tdd/ecl_core_tdd_test.cpp","TEST","TEST( EclCoreTddTest , OldSnapshotIsStale)",90,97
+11,1,84,2,11,"TEST@115-125@test/tdd/ecl_core_tdd_test.cpp","test/tdd/ecl_core_tdd_test.cpp","TEST","TEST( EclCoreTddTest , SensorFaultYieldsFaultState)",115,125
+7,1,46,2,7,"TEST@143-149@test/tdd/ecl_core_tdd_test.cpp","test/tdd/ecl_core_tdd_test.cpp","TEST","TEST( EclCoreTddTest , ControllerStartsReleased)",143,149
+12,1,102,2,12,"TEST@167-178@test/tdd/ecl_core_tdd_test.cpp","test/tdd/ecl_core_tdd_test.cpp","TEST","TEST( EclCoreTddTest , ControllerStepPublishesOutputsAndState)",167,178
+5,1,33,2,5,"TEST@35-39@test/unit/command_intake_test.cpp","test/unit/command_intake_test.cpp","TEST","TEST( CommandIntakeTest , ReturnsErrNullArgWhenOutIsNull)",35,39
+5,1,30,2,5,"TEST@57-61@test/unit/command_intake_test.cpp","test/unit/command_intake_test.cpp","TEST","TEST( CommandIntakeTest , ReturnsErrNullArgWhenCmdsIsNullButCountPositive)",57,61
+9,1,63,2,9,"TEST@79-87@test/unit/command_intake_test.cpp","test/unit/command_intake_test.cpp","TEST","TEST( CommandIntakeTest , NoCommandsYieldsEmptyResult)",79,87
+24,4,183,2,24,"TEST@105-128@test/unit/command_intake_test.cpp","test/unit/command_intake_test.cpp","TEST","TEST( CommandIntakeTest , AcceptsEveryValidSideActionSourceCombination)",105,128
+14,2,105,2,14,"TEST@146-159@test/unit/command_intake_test.cpp","test/unit/command_intake_test.cpp","TEST","TEST( CommandIntakeTest , RejectsSideOutOfRangeOrMissing)",146,159
+14,2,105,2,14,"TEST@177-190@test/unit/command_intake_test.cpp","test/unit/command_intake_test.cpp","TEST","TEST( CommandIntakeTest , RejectsActionOutOfRangeOrMissing)",177,190
+14,2,105,2,14,"TEST@208-221@test/unit/command_intake_test.cpp","test/unit/command_intake_test.cpp","TEST","TEST( CommandIntakeTest , RejectsSourceOutOfRangeOrMissing)",208,221
+12,1,106,2,12,"TEST@239-250@test/unit/command_intake_test.cpp","test/unit/command_intake_test.cpp","TEST","TEST( CommandIntakeTest , SecondCommandIsRejectedAsExtra)",239,250
+10,1,88,2,10,"TEST@268-277@test/unit/command_intake_test.cpp","test/unit/command_intake_test.cpp","TEST","TEST( CommandIntakeTest , InvalidFirstCommandKeepsInvalidNoteAndCountsExtras)",268,277
+4,1,18,2,4,"TEST@37-40@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , InitReturnsErrNullArgWhenCtlIsNull)",37,40
+11,1,96,2,11,"TEST@58-68@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , InitSetsReleasedHoldDecision)",58,68
+8,1,59,2,8,"TEST@86-93@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , StepReturnsErrNullArgWhenCtlIsNull)",86,93
+7,1,51,2,7,"TEST@111-117@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , StepReturnsErrNullArgWhenRawIsNull)",111,117
+7,1,54,2,7,"TEST@135-141@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , StepReturnsErrNullArgWhenOutIsNull)",135,141
+13,1,111,2,13,"TEST@159-171@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , StepPublishesActiveResultForValidInput)",159,171
+15,1,124,2,15,"TEST@189-203@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , StepWithInvalidTimestampHoldsOutputsAndIsDegraded)",189,203
+12,1,94,2,12,"TEST@221-232@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , StepWithNullCommandsAndPositiveCountFailsWithoutChangingState)",221,232
+15,1,127,2,15,"TEST@250-264@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , SensorFaultKeepsPreviousOutputsAndReportsFault)",250,264
+10,1,88,2,10,"TEST@282-291@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , ExtraCommandIsReportedAsCommandNote)",282,291
+16,2,145,2,16,"TEST@309-324@test/unit/controller_test.cpp","test/unit/controller_test.cpp","TEST","TEST( ControllerTest , OneCycleIsFasterThanThreeMilliseconds)",309,324
+7,1,43,2,7,"TEST@35-41@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , ReturnsErrNullArgWhenRawIsNull)",35,41
+5,1,31,2,5,"TEST@59-63@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , ReturnsErrNullArgWhenOutIsNull)",59,63
+12,1,99,2,12,"TEST@81-92@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , AcceptsValidSnapshotAndCopiesValues)",81,92
+12,2,79,2,12,"TEST@110-121@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , SpeedBoundariesAreInclusive)",110,121
+15,2,120,2,15,"TEST@139-153@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , SpeedOutsideRangeOrNonFiniteIsInvalid)",139,153
+12,2,81,2,12,"TEST@171-182@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , GearCodesZeroToThreeAreValid)",171,182
+13,2,96,2,13,"TEST@200-212@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , GearOutOfRangeOrMissingIsInvalid)",200,212
+22,3,171,2,22,"TEST@230-251@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , CrashStatusCodesAreValidated)",230,251
+41,4,345,2,41,"TEST@269-309@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , BooleanFieldsAcceptOnlyZeroAndOne)",269,309
+16,2,131,2,16,"TEST@327-342@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , InvalidTimestampInvalidatesAllFieldsWithoutStale)",327,342
+9,1,63,2,9,"TEST@360-368@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , SnapshotExactlyAtLimitIsFresh)",360,368
+12,1,96,2,12,"TEST@386-397@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , SnapshotOlderThanLimitIsStaleAndInvalidatesAll)",386,397
+9,1,63,2,9,"TEST@415-423@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , FutureTimestampIsTreatedAsFresh)",415,423
+5,1,40,2,5,"TEST@441-445@test/unit/input_validation_test.cpp","test/unit/input_validation_test.cpp","TEST","TEST( InputValidationTest , RawSnapshotHasOnlyPermittedFields)",441,445
+7,1,44,2,7,"TEST@35-41@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , ReturnsErrNullArgWhenInIsNull)",35,41
+7,1,46,2,7,"TEST@59-65@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , ReturnsErrNullArgWhenCmdIsNull)",59,65
+7,1,46,2,7,"TEST@83-89@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , ReturnsErrNullArgWhenConfirmedIsNull)",83,89
+7,1,47,2,7,"TEST@107-113@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , ReturnsErrNullArgWhenOutIsNull)",107,113
+14,1,100,2,14,"TEST@131-144@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , HoldsConfirmedOutputsWhenNoRuleApplies)",131,144
+13,1,90,2,13,"TEST@162-174@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , HoldReasonIsInputInvalidWhenNotAllValid)",162,174
+11,1,73,2,11,"TEST@192-202@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , HoldReasonIsInputStaleWhenStale)",192,202
+14,1,101,2,14,"TEST@220-233@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , SensorFaultKeepsConfirmedOutputs)",220,233
+14,1,114,2,14,"TEST@251-264@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , InvalidOrFalseSensorFaultDoesNotApplyRuleOne)",251,264
+13,2,81,2,13,"TEST@282-294@test/unit/rule_engine_test.cpp","test/unit/rule_engine_test.cpp","TEST","TEST( RuleEngineTest , CommandNoteIsCopiedFromCommandResult)",282,294
+5,1,26,2,5,"TEST@35-39@test/unit/status_eval_test.cpp","test/unit/status_eval_test.cpp","TEST","TEST( StatusEvalTest , ReturnsErrNullArgWhenInIsNull)",35,39
+5,1,29,2,5,"TEST@57-61@test/unit/status_eval_test.cpp","test/unit/status_eval_test.cpp","TEST","TEST( StatusEvalTest , ReturnsErrNullArgWhenOutIsNull)",57,61
+8,1,53,2,8,"TEST@79-86@test/unit/status_eval_test.cpp","test/unit/status_eval_test.cpp","TEST","TEST( StatusEvalTest , ActiveWhenAllValidAndIgnitionOn)",79,86
+9,1,60,2,9,"TEST@104-112@test/unit/status_eval_test.cpp","test/unit/status_eval_test.cpp","TEST","TEST( StatusEvalTest , OffWhenIgnitionIsOff)",104,112
+9,1,60,2,9,"TEST@130-138@test/unit/status_eval_test.cpp","test/unit/status_eval_test.cpp","TEST","TEST( StatusEvalTest , FaultWhenSensorFaultIsValidTrue)",130,138
+14,1,105,2,14,"TEST@156-169@test/unit/status_eval_test.cpp","test/unit/status_eval_test.cpp","TEST","TEST( StatusEvalTest , InvalidOrFalseSensorFaultDoesNotCauseFault)",156,169
+10,1,64,2,10,"TEST@187-196@test/unit/status_eval_test.cpp","test/unit/status_eval_test.cpp","TEST","TEST( StatusEvalTest , DegradedWithInvalidWarningWhenNotAllValid)",187,196
+10,1,64,2,10,"TEST@214-223@test/unit/status_eval_test.cpp","test/unit/status_eval_test.cpp","TEST","TEST( StatusEvalTest , DegradedWithStaleWarningWhenStale)",214,223
+11,1,74,2,11,"TEST@241-251@test/unit/status_eval_test.cpp","test/unit/status_eval_test.cpp","TEST","TEST( StatusEvalTest , FaultKeepsStateAndAddsInputWarning)",241,251

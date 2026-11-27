@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="53" failures="0" disabled="0" errors="0" time="0.003" timestamp="2026-11-27T05:06:49.314" name="AllTests">
+  <testsuite name="InputValidationTest" tests="14" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-27T05:06:49.314">
+    <testcase name="ReturnsErrNullArgWhenRawIsNull" file="/workspace/test/unit/input_validation_test.cpp" line="35" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.314" classname="InputValidationTest" />
+    <testcase name="ReturnsErrNullArgWhenOutIsNull" file="/workspace/test/unit/input_validation_test.cpp" line="59" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.314" classname="InputValidationTest" />
+    <testcase name="AcceptsValidSnapshotAndCopiesValues" file="/workspace/test/unit/input_validation_test.cpp" line="81" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.314" classname="InputValidationTest" />
+    <testcase name="SpeedBoundariesAreInclusive" file="/workspace/test/unit/input_validation_test.cpp" line="110" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.314" classname="InputValidationTest" />
+    <testcase name="SpeedOutsideRangeOrNonFiniteIsInvalid" file="/workspace/test/unit/input_validation_test.cpp" line="139" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.314" classname="InputValidationTest" />
+    <testcase name="GearCodesZeroToThreeAreValid" file="/workspace/test/unit/input_validation_test.cpp" line="171" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.314" classname="InputValidationTest" />
+    <testcase name="GearOutOfRangeOrMissingIsInvalid" file="/workspace/test/unit/input_validation_test.cpp" line="200" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.314" classname="InputValidationTest" />
+    <testcase name="CrashStatusCodesAreValidated" file="/workspace/test/unit/input_validation_test.cpp" line="230" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.314" classname="InputValidationTest" />
+    <testcase name="BooleanFieldsAcceptOnlyZeroAndOne" file="/workspace/test/unit/input_validation_test.cpp" line="269" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.314" classname="InputValidationTest" />
+    <testcase name="InvalidTimestampInvalidatesAllFieldsWithoutStale" file="/workspace/test/unit/input_validation_test.cpp" line="327" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="InputValidationTest" />
+    <testcase name="SnapshotExactlyAtLimitIsFresh" file="/workspace/test/unit/input_validation_test.cpp" line="360" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="InputValidationTest" />
+    <testcase name="SnapshotOlderThanLimitIsStaleAndInvalidatesAll" file="/workspace/test/unit/input_validation_test.cpp" line="386" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="InputValidationTest" />
+    <testcase name="FutureTimestampIsTreatedAsFresh" file="/workspace/test/unit/input_validation_test.cpp" line="415" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="InputValidationTest" />
+    <testcase name="RawSnapshotHasOnlyPermittedFields" file="/workspace/test/unit/input_validation_test.cpp" line="441" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="InputValidationTest" />
+  </testsuite>
+  <testsuite name="CommandIntakeTest" tests="9" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-27T05:06:49.315">
+    <testcase name="ReturnsErrNullArgWhenOutIsNull" file="/workspace/test/unit/command_intake_test.cpp" line="35" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="CommandIntakeTest" />
+    <testcase name="ReturnsErrNullArgWhenCmdsIsNullButCountPositive" file="/workspace/test/unit/command_intake_test.cpp" line="57" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="CommandIntakeTest" />
+    <testcase name="NoCommandsYieldsEmptyResult" file="/workspace/test/unit/command_intake_test.cpp" line="79" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="CommandIntakeTest" />
+    <testcase name="AcceptsEveryValidSideActionSourceCombination" file="/workspace/test/unit/command_intake_test.cpp" line="105" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="CommandIntakeTest" />
+    <testcase name="RejectsSideOutOfRangeOrMissing" file="/workspace/test/unit/command_intake_test.cpp" line="146" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="CommandIntakeTest" />
+    <testcase name="RejectsActionOutOfRangeOrMissing" file="/workspace/test/unit/command_intake_test.cpp" line="177" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="CommandIntakeTest" />
+    <testcase name="RejectsSourceOutOfRangeOrMissing" file="/workspace/test/unit/command_intake_test.cpp" line="208" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="CommandIntakeTest" />
+    <testcase name="SecondCommandIsRejectedAsExtra" file="/workspace/test/unit/command_intake_test.cpp" line="239" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="CommandIntakeTest" />
+    <testcase name="InvalidFirstCommandKeepsInvalidNoteAndCountsExtras" file="/workspace/test/unit/command_intake_test.cpp" line="268" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="CommandIntakeTest" />
+  </testsuite>
+  <testsuite name="StatusEvalTest" tests="9" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-27T05:06:49.315">
+    <testcase name="ReturnsErrNullArgWhenInIsNull" file="/workspace/test/unit/status_eval_test.cpp" line="35" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="StatusEvalTest" />
+    <testcase name="ReturnsErrNullArgWhenOutIsNull" file="/workspace/test/unit/status_eval_test.cpp" line="57" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="StatusEvalTest" />
+    <testcase name="ActiveWhenAllValidAndIgnitionOn" file="/workspace/test/unit/status_eval_test.cpp" line="79" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="StatusEvalTest" />
+    <testcase name="OffWhenIgnitionIsOff" file="/workspace/test/unit/status_eval_test.cpp" line="104" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="StatusEvalTest" />
+    <testcase name="FaultWhenSensorFaultIsValidTrue" file="/workspace/test/unit/status_eval_test.cpp" line="130" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="StatusEvalTest" />
+    <testcase name="InvalidOrFalseSensorFaultDoesNotCauseFault" file="/workspace/test/unit/status_eval_test.cpp" line="156" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="StatusEvalTest" />
+    <testcase name="DegradedWithInvalidWarningWhenNotAllValid" file="/workspace/test/unit/status_eval_test.cpp" line="187" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="StatusEvalTest" />
+    <testcase name="DegradedWithStaleWarningWhenStale" file="/workspace/test/unit/status_eval_test.cpp" line="214" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="StatusEvalTest" />
+    <testcase name="FaultKeepsStateAndAddsInputWarning" file="/workspace/test/unit/status_eval_test.cpp" line="241" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="StatusEvalTest" />
+  </testsuite>
+  <testsuite name="RuleEngineTest" tests="10" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-27T05:06:49.315">
+    <testcase name="ReturnsErrNullArgWhenInIsNull" file="/workspace/test/unit/rule_engine_test.cpp" line="35" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+    <testcase name="ReturnsErrNullArgWhenCmdIsNull" file="/workspace/test/unit/rule_engine_test.cpp" line="59" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+    <testcase name="ReturnsErrNullArgWhenConfirmedIsNull" file="/workspace/test/unit/rule_engine_test.cpp" line="83" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+    <testcase name="ReturnsErrNullArgWhenOutIsNull" file="/workspace/test/unit/rule_engine_test.cpp" line="107" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+    <testcase name="HoldsConfirmedOutputsWhenNoRuleApplies" file="/workspace/test/unit/rule_engine_test.cpp" line="131" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+    <testcase name="HoldReasonIsInputInvalidWhenNotAllValid" file="/workspace/test/unit/rule_engine_test.cpp" line="162" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+    <testcase name="HoldReasonIsInputStaleWhenStale" file="/workspace/test/unit/rule_engine_test.cpp" line="192" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+    <testcase name="SensorFaultKeepsConfirmedOutputs" file="/workspace/test/unit/rule_engine_test.cpp" line="220" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+    <testcase name="InvalidOrFalseSensorFaultDoesNotApplyRuleOne" file="/workspace/test/unit/rule_engine_test.cpp" line="251" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+    <testcase name="CommandNoteIsCopiedFromCommandResult" file="/workspace/test/unit/rule_engine_test.cpp" line="282" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="RuleEngineTest" />
+  </testsuite>
+  <testsuite name="ControllerTest" tests="11" failures="0" disabled="0" skipped="0" errors="0" time="0.003" timestamp="2026-11-27T05:06:49.315">
+    <testcase name="InitReturnsErrNullArgWhenCtlIsNull" file="/workspace/test/unit/controller_test.cpp" line="37" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="InitSetsReleasedHoldDecision" file="/workspace/test/unit/controller_test.cpp" line="58" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="StepReturnsErrNullArgWhenCtlIsNull" file="/workspace/test/unit/controller_test.cpp" line="86" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="StepReturnsErrNullArgWhenRawIsNull" file="/workspace/test/unit/controller_test.cpp" line="111" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="StepReturnsErrNullArgWhenOutIsNull" file="/workspace/test/unit/controller_test.cpp" line="135" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="StepPublishesActiveResultForValidInput" file="/workspace/test/unit/controller_test.cpp" line="159" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="StepWithInvalidTimestampHoldsOutputsAndIsDegraded" file="/workspace/test/unit/controller_test.cpp" line="189" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="StepWithNullCommandsAndPositiveCountFailsWithoutChangingState" file="/workspace/test/unit/controller_test.cpp" line="221" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="SensorFaultKeepsPreviousOutputsAndReportsFault" file="/workspace/test/unit/controller_test.cpp" line="250" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="ExtraCommandIsReportedAsCommandNote" file="/workspace/test/unit/controller_test.cpp" line="282" status="run" result="completed" time="0." timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+    <testcase name="OneCycleIsFasterThanThreeMilliseconds" file="/workspace/test/unit/controller_test.cpp" line="309" status="run" result="completed" time="0.003" timestamp="2026-11-27T05:06:49.315" classname="ControllerTest" />
+  </testsuite>
+</testsuites>

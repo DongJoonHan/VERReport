@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verreport"
+version = "0.1.0"
+description = "Google Test, LLVM 커버리지, Cppcheck, Lizard 검증 결과를 HTML 대시보드로 만드는 도구"
+readme = "README.md"
+requires-python = ">=3.11"  # tomllib
+dependencies = ["jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+verreport = "verreport.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+verreport = ["templates/*.html", "assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
