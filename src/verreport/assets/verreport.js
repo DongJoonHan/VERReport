@@ -177,19 +177,23 @@
   function initTabs() {
     document.querySelectorAll(".tabs").forEach(function (bar) {
       var buttons = bar.querySelectorAll("button[data-tab]");
-      function select(btn) {
+      // updateHash: 사용자가 탭을 눌렀을 때만 주소에 #탭을 남긴다. 첫 표시 때 남기면
+      // 브라우저가 로딩 완료 시점에 그 #대상(패널)으로 스크롤해 페이지가 중간에서 열린다.
+      function select(btn, updateHash) {
         buttons.forEach(function (b) {
           var on = b === btn;
           b.setAttribute("aria-selected", on ? "true" : "false");
           var panel = document.getElementById(b.dataset.tab);
           if (panel) panel.hidden = !on;
         });
-        try { history.replaceState(null, "", "#" + btn.dataset.tab); } catch (e) { /* 무시 */ }
+        if (updateHash) {
+          try { history.replaceState(null, "", "#" + btn.dataset.tab); } catch (e) { /* 무시 */ }
+        }
         renderCharts();
       }
-      buttons.forEach(function (b) { b.addEventListener("click", function () { select(b); }); });
+      buttons.forEach(function (b) { b.addEventListener("click", function () { select(b, true); }); });
       var initial = Array.prototype.find.call(buttons, function (b) { return "#" + b.dataset.tab === location.hash; });
-      select(initial || buttons[0]);
+      select(initial || buttons[0], false);
     });
   }
 
